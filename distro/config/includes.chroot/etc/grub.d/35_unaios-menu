@@ -1,0 +1,26 @@
+#!/bin/sh
+# UnaiOS: si el equipo tiene otros sistemas operativos (Windows, otro Linux…),
+# muestra el menú de arranque unos segundos en lugar de dejarlo oculto.
+set -e
+
+[ "${GRUB_TIMEOUT_STYLE:-hidden}" = "hidden" ] || exit 0
+
+# La salida de los guiones anteriores ya está en el archivo que se está
+# generando; se consulta para saber si 30_os-prober ha encontrado algo.
+salida="/proc/$$/fd/1"
+[ -f "${salida}" ] || exit 0
+
+if sed -n '/^### BEGIN \/etc\/grub.d\/30_os-prober ###$/,/^### END \/etc\/grub.d\/30_os-prober ###$/p' "${salida}" |
+        grep -q -E '^(menuentry|submenu) '; then
+    export TEXTDOMAIN=grub
+    export TEXTDOMAINDIR=/usr/share/locale
+    # shellcheck disable=SC1091
+    . "${pkgdatadir:-/usr/share/grub}/grub-mkconfig_lib"
+    gettext_printf "Other operating systems found: the boot menu will be shown.\\n" >&2
+    cat <<EOF
+set timeout_style=menu
+if [ "\${timeout}" != "-1" ]; then
+    set timeout=5
+fi
+EOF
+fi

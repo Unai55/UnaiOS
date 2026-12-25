@@ -1,0 +1,16 @@
+Package: unaios-sistema
+Version: @VERSION@
+Architecture: all
+Maintainer: @MANTENEDOR@
+Installed-Size: @TAMANO@
+Depends: python3, unaios-fondos
+Section: misc
+Priority: optional
+Homepage: @WEB@
+Description: UnaiOS: ajustes, temas y herramientas propias del sistema
+ Reúne lo que distingue a UnaiOS de la Debian sobre la que se construye:
+ los ajustes del arranque y de la pantalla de acceso, el aspecto del
+ escritorio, el Centro UnaiOS y el resto de herramientas propias.
+ .
+ Al actualizarse, los sistemas ya instalados reciben las correcciones y
+ mejoras de UnaiOS sin necesidad de reinstalar.

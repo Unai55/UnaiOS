@@ -1,0 +1,28 @@
+#!/bin/sh
+# Ajustes finales del medio de instalación (se ejecuta sobre el árbol «binary»).
+set -e
+
+if [ -d binary ]; then
+    cd binary
+fi
+[ -d .disk ] || exit 0
+
+CONF=""
+for candidate in ../unaios.conf ./unaios.conf; do
+    if [ -f "$candidate" ]; then
+        CONF="$candidate"
+        break
+    fi
+done
+if [ -n "$CONF" ]; then
+    # shellcheck disable=SC1090
+    . "$CONF"
+fi
+
+# El cargador de arranque localiza el medio buscando este archivo.
+printf '%s %s "%s" - %s LIVE %s\n' \
+    "${UNAIOS_NAME:-UnaiOS}" "${UNAIOS_VERSION:-1.0}" "${UNAIOS_CODENAME:-Alba}" \
+    "${UNAIOS_ARCH:-amd64}" "$(date -u +%Y%m%d)" > .disk/info
+
+# Tema de ejemplo de live-build: no se usa.
+rm -rf boot/grub/live-theme

@@ -1,0 +1,50 @@
+#!/bin/sh
+# Escritorio: pantalla de acceso, navegador y pequeños ajustes de integración.
+set -e
+
+# ── Pantalla de acceso (SDDM) con el fondo de UnaiOS ─────────────────────────
+FONDOS=/usr/share/wallpapers/UnaiOS/contents/images_dark
+TEMA=/usr/share/sddm/themes/breeze
+if [ -d "${TEMA}" ]; then
+    fondo=""
+    for medida in 3840x2160 2560x1440 1920x1080; do
+        if [ -f "${FONDOS}/${medida}.jpg" ]; then
+            fondo="${FONDOS}/${medida}.jpg"
+            break
+        fi
+    done
+    if [ -n "${fondo}" ]; then
+        cat > "${TEMA}/theme.conf.user" <<EOF
+[General]
+background=${fondo}
+type=image
+EOF
+    else
+        echo "AVISO: no hay fondo de UnaiOS para la pantalla de acceso" >&2
+    fi
+fi
+
+# ── Firefox: las directivas de UnaiOS también en la carpeta de distribución ──
+# (/etc/firefox/policies es la ruta estándar; esto cubre las compilaciones que
+# solo miran junto al programa).
+POLITICAS=/etc/firefox/policies/policies.json
+if [ -f "${POLITICAS}" ]; then
+    for carpeta in /usr/lib/firefox-esr/distribution /usr/share/firefox-esr/distribution; do
+        if [ -d "${carpeta}" ]; then
+            [ -e "${carpeta}/policies.json" ] || ln -s "${POLITICAS}" "${carpeta}/policies.json"
+            break
+        fi
+    done
+fi
+
+# ── Navegador y terminal predeterminados para las herramientas de Debian ─────
+if command -v firefox-esr >/dev/null 2>&1; then
+    update-alternatives --set x-www-browser /usr/bin/firefox-esr 2>/dev/null || true
+    update-alternatives --set gnome-www-browser /usr/bin/firefox-esr 2>/dev/null || true
+fi
+if command -v konsole >/dev/null 2>&1; then
+    update-alternatives --set x-terminal-emulator /usr/bin/konsole 2>/dev/null || true
+fi
+
+# ── Sesión gráfica al arrancar ───────────────────────────────────────────────
+systemctl set-default graphical.target

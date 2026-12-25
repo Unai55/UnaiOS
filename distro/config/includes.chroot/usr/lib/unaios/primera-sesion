@@ -1,0 +1,66 @@
+#!/bin/sh
+# UnaiOS — ajustes que se aplican una sola vez, en la primera sesión de cada
+# usuario.
+#
+# Favoritos del menú de aplicaciones: Plasma no los guarda en la configuración
+# del menú sino en su servicio de actividades, y los rellena con los suyos en
+# cuanto el menú aparece por primera vez. Por eso no pueden fijarse desde la
+# plantilla del escritorio: se enlazan aquí, con la sesión ya en marcha.
+# Después son del usuario: lo que añada o quite se respeta.
+
+set -u
+
+estado="${XDG_CONFIG_HOME:-${HOME}/.config}/unaios"
+marca="${estado}/primera-sesion"
+[ -e "${marca}" ] && exit 0
+command -v busctl >/dev/null 2>&1 || exit 0
+
+AGENTE="org.kde.plasma.favorites.applications"
+enlaces() {
+    busctl --user call org.kde.ActivityManager /ActivityManager/Resources/Linking \
+        org.kde.ActivityManager.ResourcesLinking "$@" 2>/dev/null
+}
+
+# 1. El servicio de actividades arranca con el escritorio: se le espera. Si no
+#    aparece, no se marca nada y se intentará en la próxima sesión.
+intentos=0
+until enlaces IsResourceLinkedToActivity sss "${AGENTE}" "preferred://browser" ":global" >/dev/null; do
+    intentos=$((intentos + 1))
+    [ "${intentos}" -le 60 ] || exit 0
+    sleep 1
+done
+
+# 2. Se deja que el menú coloque antes sus favoritos de fábrica, para sustituirlos
+#    en el orden deseado (si no llega a ponerlos, valen los nuestros igualmente).
+intentos=0
+while [ "${intentos}" -lt 10 ]; do
+    case "$(enlaces IsResourceLinkedToActivity sss "${AGENTE}" "preferred://browser" ":global")" in
+        *true*) break ;;
+    esac
+    intentos=$((intentos + 1))
+    sleep 1
+done
+sleep 2
+
+# 3. Fuera los de fábrica…
+for recurso in preferred://browser org.kde.kontact.desktop applications:org.kde.kontact.desktop \
+        applications:systemsettings.desktop applications:org.kde.dolphin.desktop \
+        applications:org.kde.kate.desktop applications:org.kde.discover.desktop; do
+    enlaces UnlinkResourceFromActivity sss "${AGENTE}" "${recurso}" ":global" >/dev/null
+done
+sleep 1
+
+# 4. …y dentro los de UnaiOS, en este orden (solo las aplicaciones instaladas).
+for aplicacion in preferred://browser org.kde.dolphin unaios-hub org.kde.discover systemsettings \
+        org.kde.konsole libreoffice-writer org.kde.kate; do
+    case "${aplicacion}" in
+        preferred://*) recurso="${aplicacion}" ;;
+        *)
+            [ -e "/usr/share/applications/${aplicacion}.desktop" ] || continue
+            recurso="applications:${aplicacion}.desktop"
+            ;;
+    esac
+    enlaces LinkResourceToActivity sss "${AGENTE}" "${recurso}" ":global" >/dev/null
+done
+
+mkdir -p "${estado}" && : > "${marca}"

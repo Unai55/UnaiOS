@@ -1,0 +1,18 @@
+#!/bin/sh
+# UnaiOS — preparación del escritorio al entrar en la sesión en vivo.
+# Solo actúa cuando se ha arrancado desde el medio de instalación.
+
+grep -qw 'boot=live' /proc/cmdline || exit 0
+
+# Las carpetas personales (Escritorio, Documentos…) pueden no existir todavía.
+xdg-user-dirs-update >/dev/null 2>&1 || true
+escritorio="$(xdg-user-dir DESKTOP 2>/dev/null)"
+[ -n "${escritorio}" ] || escritorio="${HOME}/Desktop"
+mkdir -p "${escritorio}"
+
+# Icono «Instalar UnaiOS» en el escritorio.
+lanzador="${escritorio}/unaios-instalador.desktop"
+if [ ! -e "${lanzador}" ] && [ -r /usr/share/applications/unaios-instalador.desktop ]; then
+    cp /usr/share/applications/unaios-instalador.desktop "${lanzador}"
+    chmod 755 "${lanzador}"
+fi

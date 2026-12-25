@@ -1,0 +1,3 @@
+# UnaiOS: la bienvenida la da el Centro UnaiOS (unaios-hub --bienvenida).
+[General]
+ShouldShow=false

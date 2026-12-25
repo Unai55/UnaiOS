@@ -1,0 +1,180 @@
+{
+  "calamares": "3.3.14",
+  "fuentes": {
+    "url": "http://deb.debian.org/debian/pool/main/c/calamares/calamares_3.3.14.orig.tar.gz",
+    "sha256": "fa158d679bb9384beaf4a2f821be6da63500b13631ad14acec9bb446565dad4a"
+  },
+  "correcciones": {
+    "es": [
+      {
+        "origen": "The minimum recommended size for the filesystem is %1 MiB.",
+        "traduccion": "<br/><br/>El tamaño mínimo recomendado para el sistema de archivos es de %1 MiB.<br/><br/>"
+      },
+      {
+        "origen": "The %1 installer is about to make changes to your disk in order to install %2.<br/><strong>You will not be able to undo these changes.</strong>",
+        "traduccion": "El instalador de %1 está a punto de hacer cambios en el disco para instalar %2.<br/><strong>Una vez empezados, no se podrán deshacer.</strong>"
+      },
+      {
+        "origen": "Go &Back",
+        "traduccion": "&Volver"
+      },
+      {
+        "origen": "Set flags on %1MiB <strong>%2</strong> partition to <strong>%3</strong>",
+        "traduccion": "Establecer indicadores en la partición <strong>%2</strong> de %1 MiB a <strong>%3</strong>"
+      },
+      {
+        "origen": "The <strong>boot environment</strong> of this system.<br><br>Older x86 systems only support <strong>BIOS</strong>.<br>Modern systems usually use <strong>EFI</strong>, but may also show up as BIOS if started in compatibility mode.",
+        "traduccion": "El <strong>entorno de arranque</strong> de este sistema.<br><br>Los sistemas x86 más antiguos solo tienen <strong>BIOS</strong>, mientras que los más modernos suelen tener <strong>EFI</strong>, aunque también pueden aparecer como BIOS si se inician en el modo de retrocompatibilidad."
+      },
+      {
+        "origen": "Option to use GPT on BIOS",
+        "traduccion": "Arranque en modo BIOS"
+      },
+      {
+        "origen": "A GPT partition table is the best option for all systems. This installer supports such a setup for BIOS systems too.<br/><br/>To configure a GPT partition table on BIOS, (if not done so already) go back and set the partition table to GPT, next create a 8 MB unformatted partition with the <strong>%2</strong> flag enabled.<br/><br/>An unformatted 8 MB partition is necessary to start %1 on a BIOS system with GPT.",
+        "traduccion": "Este equipo arranca en modo BIOS (el anterior a UEFI).<br/><br/>Si el disco tiene una tabla de particiones MBR, no hace falta nada más: se puede continuar.<br/><br/>Si tiene una tabla GPT, para arrancar %1 hace falta además una partición de 8 MB sin formato con el indicador <strong>%2</strong>. Si no existe, hay que volver atrás y crearla."
+      },
+      {
+        "origen": "A separate boot partition was set up together with an encrypted root partition, but the boot partition is not encrypted.<br/><br/>There are security concerns with this kind of setup, because important system files are kept on an unencrypted partition.<br/>You may continue if you wish, but filesystem unlocking will happen later during system startup.<br/>To encrypt the boot partition, go back and recreate it, selecting <strong>Encrypt</strong> in the partition creation window.",
+        "traduccion": "Hay una partición de arranque (/boot) sin cifrar junto a una partición raíz cifrada. Es la misma disposición que usa la instalación automática y la más cómoda: el sistema y los datos quedan cifrados, y la contraseña se pide al arrancar en una pantalla traducida y con la distribución de teclado elegida.<br/><br/>Lo único que queda sin cifrar es el núcleo y los archivos de arranque; alguien con acceso físico al equipo podría manipularlos.<br/>Cifrar también /boot lo dificulta, pero entonces la contraseña la pide el cargador de arranque: en inglés, con el teclado estadounidense y con un solo intento por arranque, y el equipo no puede hibernar. Para hacerlo, hay que volver atrás y recrear la partición marcando <strong>Cifrar</strong>.<br/><br/>Se puede continuar con normalidad."
+      }
+    ],
+    "es_AR": [
+      {
+        "origen": "The minimum recommended size for the filesystem is %1 MiB.",
+        "traduccion": "<br/><br/>El tamaño mínimo sugerido para el sistema de archivos es de %1 MiB.<br/><br/>"
+      },
+      {
+        "origen": "The %1 installer is about to make changes to your disk in order to install %2.<br/><strong>You will not be able to undo these changes.</strong>",
+        "traduccion": "El instalador de %1 está a punto de hacer cambios en el disco para instalar %2.<br/><strong>Una vez empezados, no se podrán deshacer.</strong>"
+      },
+      {
+        "origen": "Go &Back",
+        "traduccion": "&Volver"
+      },
+      {
+        "origen": "&Close",
+        "traduccion": "&Cerrar"
+      },
+      {
+        "origen": "Option to use GPT on BIOS",
+        "traduccion": "Arranque en modo BIOS"
+      },
+      {
+        "origen": "A GPT partition table is the best option for all systems. This installer supports such a setup for BIOS systems too.<br/><br/>To configure a GPT partition table on BIOS, (if not done so already) go back and set the partition table to GPT, next create a 8 MB unformatted partition with the <strong>%2</strong> flag enabled.<br/><br/>An unformatted 8 MB partition is necessary to start %1 on a BIOS system with GPT.",
+        "traduccion": "Este equipo arranca en modo BIOS (el anterior a UEFI).<br/><br/>Si el disco tiene una tabla de particiones MBR, no hace falta nada más: se puede continuar.<br/><br/>Si tiene una tabla GPT, para arrancar %1 hace falta además una partición de 8 MB sin formato con el indicador <strong>%2</strong>. Si no existe, hay que volver atrás y crearla."
+      },
+      {
+        "origen": "A separate boot partition was set up together with an encrypted root partition, but the boot partition is not encrypted.<br/><br/>There are security concerns with this kind of setup, because important system files are kept on an unencrypted partition.<br/>You may continue if you wish, but filesystem unlocking will happen later during system startup.<br/>To encrypt the boot partition, go back and recreate it, selecting <strong>Encrypt</strong> in the partition creation window.",
+        "traduccion": "Hay una partición de arranque (/boot) sin cifrar junto a una partición raíz cifrada. Es la misma disposición que usa la instalación automática y la más cómoda: el sistema y los datos quedan cifrados, y la contraseña se pide al arrancar en una pantalla traducida y con la distribución de teclado elegida.<br/><br/>Lo único que queda sin cifrar es el núcleo y los archivos de arranque; alguien con acceso físico al equipo podría manipularlos.<br/>Cifrar también /boot lo dificulta, pero entonces la contraseña la pide el cargador de arranque: en inglés, con el teclado estadounidense y con un solo intento por arranque, y el equipo no puede hibernar. Para hacerlo, hay que volver atrás y recrear la partición marcando <strong>Cifrar</strong>.<br/><br/>Se puede continuar con normalidad."
+      }
+    ],
+    "ca": [
+      {
+        "origen": "Main script file %1 for python job %2 raised an exception.",
+        "traduccion": "El fitxer de script principal %1 per a la tasca de Python %2 ha generat una excepció."
+      },
+      {
+        "origen": "The password contains fewer than %n lowercase letters",
+        "traduccion": [
+          "La contrasenya conté menys d'%n lletra minúscula.",
+          "La contrasenya conté menys de %n lletres minúscules."
+        ]
+      },
+      {
+        "origen": "The device %1 could not be found in this system, and cannot be resized.",
+        "traduccion": "El dispositiu %1 no s'ha pogut trobar en aquest sistema i, per tant, no se'n pot canviar la mida."
+      }
+    ],
+    "eu": [
+      {
+        "origen": "En&crypt",
+        "traduccion": "En&kriptatu"
+      },
+      {
+        "origen": "En&crypt system",
+        "traduccion": "Sistema en&kriptatua"
+      },
+      {
+        "origen": "External command failed to start.",
+        "traduccion": "Ezin izan da kanpo-komandoa abiarazi."
+      }
+    ],
+    "pt_BR": [
+      {
+        "origen": "Keyboard model has been set to %1.",
+        "traduccion": "O modelo de teclado foi definido como %1."
+      },
+      {
+        "origen": "Set timezone to %1.",
+        "traduccion": "Definir o fuso horário como %1."
+      }
+    ],
+    "fr": [
+      {
+        "origen": "Create new <strong>%1MiB</strong> partition on <strong>%3</strong> (%2)",
+        "traduccion": "Créer une nouvelle partition de <strong>%1 Mio</strong> sur <strong>%3</strong> (%2)"
+      }
+    ],
+    "it_IT": [
+      {
+        "origen": "<h1>All done.</h1><br/>%1 has been installed on your computer.<br/>You may now restart into your new system, or continue using the %2 Live environment.",
+        "traduccion": "<h1>Tutto fatto.</h1><br/>%1 è stato installato sul computer.<br/>Ora è possibile riavviare il sistema, o continuare a utilizzare l'ambiente Live di %2."
+      }
+    ],
+    "de": [
+      {
+        "origen": "<br><br>This is the recommended partition table type for modern systems which start from an <strong>EFI</strong> boot environment.",
+        "traduccion": "<br><br>Dies ist die empfohlene Partitionstabelle für moderne Systeme, die von einer <strong>EFI</strong> Boot-Umgebung starten."
+      }
+    ],
+    "es_MX": [
+      {
+        "origen": "The %1 installer is about to make changes to your disk in order to install %2.<br/><strong>You will not be able to undo these changes.</strong>",
+        "traduccion": "El instalador de %1 está a punto de hacer cambios en el disco para instalar %2.<br/><strong>Una vez empezados, no se podrán deshacer.</strong>"
+      },
+      {
+        "origen": "Option to use GPT on BIOS",
+        "traduccion": "Arranque en modo BIOS"
+      },
+      {
+        "origen": "A GPT partition table is the best option for all systems. This installer supports such a setup for BIOS systems too.<br/><br/>To configure a GPT partition table on BIOS, (if not done so already) go back and set the partition table to GPT, next create a 8 MB unformatted partition with the <strong>%2</strong> flag enabled.<br/><br/>An unformatted 8 MB partition is necessary to start %1 on a BIOS system with GPT.",
+        "traduccion": "Este equipo arranca en modo BIOS (el anterior a UEFI).<br/><br/>Si el disco tiene una tabla de particiones MBR, no hace falta nada más: se puede continuar.<br/><br/>Si tiene una tabla GPT, para arrancar %1 hace falta además una partición de 8 MB sin formato con el indicador <strong>%2</strong>. Si no existe, hay que volver atrás y crearla."
+      },
+      {
+        "origen": "A separate boot partition was set up together with an encrypted root partition, but the boot partition is not encrypted.<br/><br/>There are security concerns with this kind of setup, because important system files are kept on an unencrypted partition.<br/>You may continue if you wish, but filesystem unlocking will happen later during system startup.<br/>To encrypt the boot partition, go back and recreate it, selecting <strong>Encrypt</strong> in the partition creation window.",
+        "traduccion": "Hay una partición de arranque (/boot) sin cifrar junto a una partición raíz cifrada. Es la misma disposición que usa la instalación automática y la más cómoda: el sistema y los datos quedan cifrados, y la contraseña se pide al arrancar en una pantalla traducida y con la distribución de teclado elegida.<br/><br/>Lo único que queda sin cifrar es el núcleo y los archivos de arranque; alguien con acceso físico al equipo podría manipularlos.<br/>Cifrar también /boot lo dificulta, pero entonces la contraseña la pide el cargador de arranque: en inglés, con el teclado estadounidense y con un solo intento por arranque, y el equipo no puede hibernar. Para hacerlo, hay que volver atrás y recrear la partición marcando <strong>Cifrar</strong>.<br/><br/>Se puede continuar con normalidad."
+      }
+    ],
+    "es_PR": [
+      {
+        "origen": "The %1 installer is about to make changes to your disk in order to install %2.<br/><strong>You will not be able to undo these changes.</strong>",
+        "traduccion": "El instalador de %1 está a punto de hacer cambios en el disco para instalar %2.<br/><strong>Una vez empezados, no se podrán deshacer.</strong>"
+      },
+      {
+        "origen": "Option to use GPT on BIOS",
+        "traduccion": "Arranque en modo BIOS"
+      },
+      {
+        "origen": "A GPT partition table is the best option for all systems. This installer supports such a setup for BIOS systems too.<br/><br/>To configure a GPT partition table on BIOS, (if not done so already) go back and set the partition table to GPT, next create a 8 MB unformatted partition with the <strong>%2</strong> flag enabled.<br/><br/>An unformatted 8 MB partition is necessary to start %1 on a BIOS system with GPT.",
+        "traduccion": "Este equipo arranca en modo BIOS (el anterior a UEFI).<br/><br/>Si el disco tiene una tabla de particiones MBR, no hace falta nada más: se puede continuar.<br/><br/>Si tiene una tabla GPT, para arrancar %1 hace falta además una partición de 8 MB sin formato con el indicador <strong>%2</strong>. Si no existe, hay que volver atrás y crearla."
+      },
+      {
+        "origen": "A separate boot partition was set up together with an encrypted root partition, but the boot partition is not encrypted.<br/><br/>There are security concerns with this kind of setup, because important system files are kept on an unencrypted partition.<br/>You may continue if you wish, but filesystem unlocking will happen later during system startup.<br/>To encrypt the boot partition, go back and recreate it, selecting <strong>Encrypt</strong> in the partition creation window.",
+        "traduccion": "Hay una partición de arranque (/boot) sin cifrar junto a una partición raíz cifrada. Es la misma disposición que usa la instalación automática y la más cómoda: el sistema y los datos quedan cifrados, y la contraseña se pide al arrancar en una pantalla traducida y con la distribución de teclado elegida.<br/><br/>Lo único que queda sin cifrar es el núcleo y los archivos de arranque; alguien con acceso físico al equipo podría manipularlos.<br/>Cifrar también /boot lo dificulta, pero entonces la contraseña la pide el cargador de arranque: en inglés, con el teclado estadounidense y con un solo intento por arranque, y el equipo no puede hibernar. Para hacerlo, hay que volver atrás y recrear la partición marcando <strong>Cifrar</strong>.<br/><br/>Se puede continuar con normalidad."
+      }
+    ]
+  },
+  "completar": {
+    "es_MX": "es",
+    "es_PR": "es",
+    "gl": "es",
+    "eu": "es",
+    "pt_PT": "pt_BR"
+  },
+  "teclados": {
+    "eu": "es",
+    "ca@valencia": "ca",
+    "zh_HK": "zh_TW"
+  }
+}

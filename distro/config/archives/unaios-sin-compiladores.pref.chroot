@@ -1,0 +1,9 @@
+Explanation: UnaiOS — solo se aplica mientras se construye la imagen.
+Explanation: «dpkg-dev» (lo arrastra el descompresor de archivos RAR) recomienda el
+Explanation: juego completo de compiladores: unos 200 MB que un escritorio no usa.
+Explanation: En el sistema instalado no hay restricción alguna: quien los quiera
+Explanation: los instala con «unai instalar build-essential», y los controladores
+Explanation: que se compilan solos (DKMS) los piden por su cuenta.
+Package: build-essential gcc g++
+Pin: release *
+Pin-Priority: -1

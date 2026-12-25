@@ -1,0 +1,55 @@
+#!/bin/sh
+# Servicios: se activa lo que protege y acelera, y se evita lo que retrasa el
+# arranque sin aportar nada a un equipo de escritorio.
+set -e
+
+enable_unit() {
+    for unit in "$@"; do
+        if systemctl cat "${unit}" >/dev/null 2>&1; then
+            systemctl enable "${unit}"
+        else
+            echo "AVISO: la unidad ${unit} no existe en esta imagen" >&2
+        fi
+    done
+}
+
+# ── Seguridad ────────────────────────────────────────────────────────────────
+# Cortafuegos activo desde el primer arranque: se rechazan las conexiones
+# entrantes y se permiten las salientes.
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+sed -i 's/^DEFAULT_INPUT_POLICY=.*/DEFAULT_INPUT_POLICY="DROP"/' /etc/default/ufw
+sed -i 's/^DEFAULT_OUTPUT_POLICY=.*/DEFAULT_OUTPUT_POLICY="ACCEPT"/' /etc/default/ufw
+enable_unit ufw.service apparmor.service unattended-upgrades.service
+
+# ── Rendimiento ──────────────────────────────────────────────────────────────
+enable_unit fstrim.timer systemd-oomd.service
+
+# El escritorio no debe esperar a que la red esté lista para mostrarse.
+systemctl mask NetworkManager-wait-online.service systemd-networkd-wait-online.service
+
+# La impresión se activa bajo demanda (por socket), no en cada arranque.
+if systemctl cat cups.service >/dev/null 2>&1; then
+    systemctl disable cups.service || true
+    enable_unit cups.socket
+fi
+
+# ── Sistema ──────────────────────────────────────────────────────────────────
+enable_unit NetworkManager.service systemd-resolved.service systemd-timesyncd.service \
+            bluetooth.service avahi-daemon.service sddm.service
+
+# dbus-broker: bus de mensajes más rápido que el clásico dbus-daemon.
+if systemctl cat dbus-broker.service >/dev/null 2>&1; then
+    systemctl enable dbus-broker.service
+    systemctl --global enable dbus-broker.service
+fi
+
+# NetworkManager gestiona todas las interfaces (no /etc/network/interfaces).
+if [ -f /etc/network/interfaces ]; then
+    cat > /etc/network/interfaces <<'EOF'
+# La red la gestiona NetworkManager (icono de red de la barra de tareas).
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+EOF
+fi

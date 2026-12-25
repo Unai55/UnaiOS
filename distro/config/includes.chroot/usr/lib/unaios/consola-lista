@@ -1,0 +1,91 @@
+#!/usr/bin/python3 -IS
+# UnaiOS — deja la consola lista antes de arrancar la pantalla de acceso.
+#
+# La animación de arranque (Plymouth) pone la consola en «modo gráfico» en
+# cuanto se le pide que se muestre, pero con un controlador de vídeo básico
+# espera 8 segundos (DeviceTimeout) antes de dibujar nada. Si el sistema
+# termina de arrancar antes —lo normal en el modo gráfico seguro con un disco
+# rápido— Plymouth se cierra sin haber dibujado y se deja la consola en modo
+# gráfico y sin dueño. Desde ese estado el núcleo ignora cualquier cambio de
+# consola: el servidor gráfico se queda esperando el suyo para siempre y la
+# pantalla sigue en negro.
+#
+# Este guion lo ejecuta unaios-consola.service justo antes de la pantalla de
+# acceso. Espera a que Plymouth haya terminado del todo y, solo si la consola
+# activa está en ese estado (modo gráfico y control automático), la devuelve
+# al modo de texto. Una consola que pertenece a una sesión gráfica en marcha
+# tiene siempre dueño (control «por proceso») y no se toca.
+#
+# Para ver el estado sin cambiar nada:  sudo /usr/lib/unaios/consola-lista --mirar
+import fcntl
+import os
+import struct
+import sys
+import time
+
+# Órdenes de la consola virtual de Linux (linux/vt.h y linux/kd.h).
+VT_GETMODE = 0x5601
+KDSETMODE = 0x4B3A
+KDGETMODE = 0x4B3B
+VT_AUTO = 0
+KD_TEXT = 0
+
+CONSOLA_ACTIVA = "/dev/tty0"
+ESPERA_MAXIMA = 3.0  # segundos que se espera, como mucho, a que Plymouth termine
+
+
+def animacion_en_marcha():
+    """Indica si el proceso de la animación de arranque sigue vivo."""
+    for entrada in os.listdir("/proc"):
+        if not entrada.isdigit():
+            continue
+        try:
+            with open(f"/proc/{entrada}/comm", encoding="ascii", errors="replace") as archivo:
+                if archivo.read().strip() == "plymouthd":
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+def estado(consola):
+    """Devuelve (control, pantalla): quién gobierna la consola y en qué modo está."""
+    control = fcntl.ioctl(consola, VT_GETMODE, bytes(8))[0]
+    pantalla = struct.unpack("i", fcntl.ioctl(consola, KDGETMODE, bytes(4)))[0]
+    return control, pantalla
+
+
+def main():
+    solo_mirar = "--mirar" in sys.argv[1:]
+
+    if not solo_mirar:
+        limite = time.monotonic() + ESPERA_MAXIMA
+        while animacion_en_marcha() and time.monotonic() < limite:
+            time.sleep(0.05)
+
+    try:
+        consola = os.open(CONSOLA_ACTIVA, os.O_RDWR | os.O_NOCTTY | os.O_CLOEXEC)
+    except OSError as error:
+        print(f"consola-lista: no se puede abrir {CONSOLA_ACTIVA}: {error}", file=sys.stderr)
+        return 0
+
+    try:
+        control, pantalla = estado(consola)
+        atascada = control == VT_AUTO and pantalla != KD_TEXT
+        if solo_mirar:
+            print("control: " + ("automático" if control == VT_AUTO else "por proceso")
+                  + " · pantalla: " + ("texto" if pantalla == KD_TEXT else "gráfica")
+                  + " · " + ("ATASCADA" if atascada else "correcta"))
+        elif atascada:
+            fcntl.ioctl(consola, KDSETMODE, KD_TEXT)
+            print("consola-lista: la consola activa estaba en modo gráfico y sin dueño; "
+                  "devuelta al modo de texto")
+    except OSError as error:
+        print(f"consola-lista: no se pudo consultar o cambiar la consola: {error}", file=sys.stderr)
+    finally:
+        os.close(consola)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

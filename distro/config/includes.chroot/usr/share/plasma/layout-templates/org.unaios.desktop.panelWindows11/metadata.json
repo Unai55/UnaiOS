@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Barra de tareas inferior con los iconos centrados, al estilo de Windows 11",
+        "Description[en]": "Bottom taskbar with centred icons, Windows 11 style",
+        "Id": "org.unaios.desktop.panelWindows11",
+        "License": "GPL-3.0-or-later",
+        "Name": "Estilo Windows 11",
+        "Name[en]": "Windows 11 style",
+        "Version": "1.0"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "org.kde.plasmashell"
+}

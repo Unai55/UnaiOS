@@ -1,0 +1,2 @@
+# UnaiOS: muestra asteriscos al escribir la contraseña en el terminal.
+Defaults pwfeedback

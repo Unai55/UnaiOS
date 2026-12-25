@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Barra superior con el reloj en el centro y un dock vertical a la izquierda",
+        "Description[en]": "Top bar with a centred clock and a vertical dock on the left",
+        "Id": "org.unaios.desktop.panelUbuntu",
+        "License": "GPL-3.0-or-later",
+        "Name": "Estilo Ubuntu / GNOME",
+        "Name[en]": "Ubuntu / GNOME style",
+        "Version": "1.0"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "org.kde.plasmashell"
+}

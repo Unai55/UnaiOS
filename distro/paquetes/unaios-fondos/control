@@ -1,0 +1,11 @@
+Package: unaios-fondos
+Version: @VERSION@
+Architecture: all
+Maintainer: @MANTENEDOR@
+Installed-Size: @TAMANO@
+Section: misc
+Priority: optional
+Homepage: @WEB@
+Description: UnaiOS: fondos de pantalla
+ Los fondos de pantalla de UnaiOS, en un paquete aparte porque pesan más y
+ cambian menos que el resto del sistema.

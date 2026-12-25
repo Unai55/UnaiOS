@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+"""UnaiOS desde el terminal. Escribe «unai ayuda»."""
+
+import sys
+
+from unaios.cli import principal
+
+if __name__ == "__main__":
+    sys.exit(principal())

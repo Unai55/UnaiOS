@@ -1,0 +1,22 @@
+#!/bin/sh
+# Idiomas ya generados en la imagen: la sesión en vivo arranca sin esperar a
+# que se compilen. El instalador genera el idioma que elija cada usuario.
+set -e
+
+cat > /etc/locale.gen <<'EOF'
+es_ES.UTF-8 UTF-8
+en_US.UTF-8 UTF-8
+en_GB.UTF-8 UTF-8
+eu_ES.UTF-8 UTF-8
+ca_ES.UTF-8 UTF-8
+gl_ES.UTF-8 UTF-8
+es_MX.UTF-8 UTF-8
+es_AR.UTF-8 UTF-8
+fr_FR.UTF-8 UTF-8
+de_DE.UTF-8 UTF-8
+it_IT.UTF-8 UTF-8
+pt_PT.UTF-8 UTF-8
+pt_BR.UTF-8 UTF-8
+EOF
+locale-gen
+update-locale LANG=es_ES.UTF-8

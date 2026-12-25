@@ -1,0 +1,9 @@
+#!/bin/sh
+# Programas de Windows de 32 bits: muchos instaladores y juegos clásicos lo
+# son, así que Wine necesita también sus bibliotecas i386.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+dpkg --add-architecture i386
+apt-get update -q
+apt-get install -y -q wine32:i386

@@ -1,0 +1,55 @@
+#!/bin/sh
+# Configuración de live-build para UnaiOS. Se ejecuta con "lb config".
+set -e
+
+. ./unaios.conf
+
+# Parámetros comunes a todas las entradas del menú de arranque del medio.
+# El idioma, el teclado y el arranque silencioso los añade el propio menú
+# (config/bootloaders/grub-pc/grub.cfg), que permite cambiarlos.
+LIVE_APPEND="boot=live components hostname=unaios username=live user-fullname=UnaiOS"
+
+lb config noauto \
+    --distribution "${UNAIOS_BASE}" \
+    --architecture "${UNAIOS_ARCH}" \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --mirror-bootstrap "${UNAIOS_MIRROR}" \
+    --mirror-chroot "${UNAIOS_MIRROR}" \
+    --mirror-chroot-security "${UNAIOS_MIRROR_SECURITY}" \
+    --mirror-binary "${UNAIOS_MIRROR_FINAL}" \
+    --mirror-binary-security "${UNAIOS_MIRROR_FINAL_SECURITY}" \
+    --security true \
+    --updates true \
+    --backports true \
+    --apt-recommends true \
+    --apt-indices false \
+    --apt-source-archives false \
+    --linux-flavours amd64 \
+    --linux-packages "linux-image" \
+    --firmware-chroot false \
+    --firmware-binary false \
+    --initsystem systemd \
+    --initramfs live-boot \
+    --system live \
+    --binary-image iso-hybrid \
+    --bootloaders "grub-pc,grub-efi" \
+    --uefi-secure-boot enable \
+    --chroot-filesystem squashfs \
+    --chroot-squashfs-compression-type zstd \
+    --chroot-squashfs-compression-level "${UNAIOS_ZSTD_LEVEL}" \
+    --bootappend-live "${LIVE_APPEND}" \
+    --bootappend-live-failsafe "${LIVE_APPEND} nomodeset noapic nosplash" \
+    --debian-installer none \
+    --memtest none \
+    --win32-loader false \
+    --zsync false \
+    --source false \
+    --checksums sha256 \
+    --iso-application "${UNAIOS_NAME} ${UNAIOS_VERSION}" \
+    --iso-publisher "${UNAIOS_NAME}" \
+    --iso-preparer "live-build" \
+    --iso-volume "UNAIOS_$(echo "${UNAIOS_VERSION}" | tr . _)" \
+    --image-name "unaios-${UNAIOS_VERSION}" \
+    --cache true \
+    --cache-packages true \
+    "${@}"

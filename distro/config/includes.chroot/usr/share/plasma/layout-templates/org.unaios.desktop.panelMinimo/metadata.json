@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Un dock pequeño que se esconde solo para dejar toda la pantalla libre",
+        "Description[en]": "A small auto-hiding dock that leaves the whole screen free",
+        "Id": "org.unaios.desktop.panelMinimo",
+        "License": "GPL-3.0-or-later",
+        "Name": "Mínimo",
+        "Name[en]": "Minimal",
+        "Version": "1.0"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "org.kde.plasmashell"
+}

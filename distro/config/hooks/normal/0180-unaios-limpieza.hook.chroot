@@ -1,0 +1,73 @@
+#!/bin/sh
+# Limpieza: paquetes que llegan como «recomendados» y que un equipo de
+# escritorio no necesita. Cada grupo se retira solo si hacerlo no arrastra
+# ningún otro paquete; si lo arrastrara, se deja como está y se avisa.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+retirar() {
+    grupo="$1"
+    shift
+    presentes=""
+    for paquete in "$@"; do
+        if dpkg-query -W -f='${Status}' "${paquete}" 2>/dev/null | grep -q 'ok installed'; then
+            presentes="${presentes} ${paquete}"
+        fi
+    done
+    [ -n "${presentes}" ] || return 0
+
+    # shellcheck disable=SC2086
+    arrastrados=$(apt-get -s -o Debug::NoLocking=1 purge ${presentes} | awk '/^Purg /{print $2}' | sort | tr '\n' ' ')
+    # shellcheck disable=SC2086
+    esperados=$(printf '%s\n' ${presentes} | sort | tr '\n' ' ')
+    if [ "${arrastrados}" = "${esperados}" ]; then
+        echo "Se retira (${grupo}):${presentes}"
+        # shellcheck disable=SC2086
+        apt-get purge -y -q ${presentes}
+    else
+        echo "AVISO: no se retira «${grupo}»: arrastraría ${arrastrados}" >&2
+    fi
+}
+
+# Servidor de correo local: nadie lo usa en un escritorio y abre un servicio más.
+retirar "servidor de correo" exim4-daemon-light exim4-base exim4-config
+
+# Tipografías Noto adicionales (más de 600 MB): se conservan las básicas, las
+# de chino/japonés/coreano y los emojis, que cubren todos los idiomas. El
+# paquete «fonts-noto» (un simple índice del que depende el teclado en
+# pantalla) se queda: solo «recomienda» estas, así que pueden retirarse.
+retirar "tipografías adicionales" fonts-noto-extra fonts-noto-cjk-extra \
+        fonts-noto-ui-extra fonts-noto-unhinted
+
+# Red al estilo clásico (/etc/network/interfaces): la red la lleva
+# NetworkManager; sin este paquete hay un servicio menos en cada arranque.
+retirar "red clásica" ifupdown
+
+# Creador automático de colas de impresión: las impresoras de red actuales
+# (IPP/AirPrint) ya aparecen solas en los diálogos de impresión. Sin él, el
+# servicio de impresión arranca solo cuando se necesita y hay un servicio
+# menos escuchando en la red.
+retirar "colas de impresión automáticas" cups-browsed
+
+# Firmware de conmutadores de red de centro de datos (60 MB) y modelo de
+# reconocimiento de voz en inglés que nadie usa (37 MB).
+retirar "firmware de conmutadores" firmware-marvell-prestera
+retirar "modelo de voz" pocketsphinx-en-us
+
+# Bienvenida genérica de KDE: se abriría junto a la del Centro UnaiOS, que es
+# la que explica este sistema (por si no pudiera retirarse, también queda
+# desactivada en /etc/xdg/plasma-welcomerc).
+retirar "bienvenida de KDE" plasma-welcome
+
+# Índice de archivos de todos los paquetes (lo instalan otros paquetes como
+# recomendado): hace que cada actualización descargue decenas de megas más.
+retirar "índice de archivos" apt-file
+
+# El asistente de errores de KDE pide a systemd que mantenga siempre en marcha
+# su zócalo, pero ese zócalo se niega a arrancar para las cuentas del sistema.
+# Resultado: mientras se ve la pantalla de inicio de sesión (que funciona con la
+# cuenta «sddm») systemd lo reintenta sin parar y escribe unas 150 líneas por
+# minuto en el registro. Se quita solo esa insistencia: el zócalo sigue
+# arrancando con normalidad en la sesión de cada persona.
+rm -f /etc/systemd/user/sockets.target.upholds/drkonqi-coredump-launcher.socket
+rmdir --ignore-fail-on-non-empty /etc/systemd/user/sockets.target.upholds 2>/dev/null || true

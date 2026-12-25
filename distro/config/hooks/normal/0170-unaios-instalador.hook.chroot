@@ -1,0 +1,42 @@
+#!/bin/sh
+# Instalador: traducciones corregidas y paquetes de GRUB para BIOS y UEFI.
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+# Las traducciones corregidas del instalador (tools/instalador-idiomas.py)
+# corresponden a una versión concreta de Calamares; con otra se descartan y
+# el instalador usa las que lleva dentro.
+LENGUAS=/usr/share/calamares/lang
+if [ -f "${LENGUAS}/VERSION" ]; then
+    esperada="$(cat "${LENGUAS}/VERSION")"
+    instalada="$(dpkg-query -W -f '${Version}' calamares 2>/dev/null || true)"
+    case "${instalada}" in
+        "${esperada}"|"${esperada}"-*|"${esperada}"+*)
+            echo "Traducciones corregidas del instalador: Calamares ${instalada}." ;;
+        *)
+            echo "Calamares ${instalada:-sin instalar}: se descartan las traducciones corregidas (eran para ${esperada})."
+            rm -rf "${LENGUAS}" ;;
+    esac
+fi
+
+# Se guardan dentro de la imagen los dos paquetes finales de GRUB (BIOS y
+# UEFI). No pueden estar instalados a la vez, así que el instalador pone el que
+# corresponda al equipo, y lo hace sin necesitar conexión a Internet.
+
+POOL=/usr/share/unaios/pool
+rm -rf "${POOL}"
+
+for target in grub-pc grub-efi-amd64; do
+    mkdir -p "${POOL}/${target}"
+    needed=$(apt-get -s -o Debug::NoLocking=1 install --no-install-recommends "${target}" |
+        awk '/^Inst /{print $2}')
+    if [ -z "${needed}" ]; then
+        echo "No se pudo resolver ${target}" >&2
+        exit 1
+    fi
+    echo "${target}: ${needed}"
+    # shellcheck disable=SC2086
+    ( cd "${POOL}/${target}" && apt-get download ${needed} )
+done
+
+chmod -R a+rX "${POOL}"

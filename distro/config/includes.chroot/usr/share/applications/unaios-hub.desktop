@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Centro UnaiOS
+Name[en]=UnaiOS Hub
+GenericName=Centro de control
+GenericName[en]=Control centre
+Comment=Aspecto, aplicaciones, Windows, rendimiento, seguridad y sistema
+Comment[en]=Appearance, apps, Windows, performance, security and system
+Exec=unaios-hub
+Icon=unaios-hub
+Terminal=false
+StartupNotify=true
+StartupWMClass=unaios-hub
+Categories=Qt;Settings;System;
+Keywords=unaios;centro;ajustes;tema;personalizar;windows;wine;rendimiento;seguridad;settings;theme;customize;

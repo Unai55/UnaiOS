@@ -1,0 +1,23 @@
+#!/bin/sh
+# UnaiOS — parte privilegiada del lanzador del instalador (la invoca pkexec).
+
+[ "$(id -u)" -eq 0 ] || { echo "Debe ejecutarse como administrador." >&2; exit 1; }
+
+# Mismo aspecto que el resto del escritorio.
+export HOME=/root
+export XDG_CURRENT_DESKTOP=KDE
+export QT_QPA_PLATFORMTHEME=kde
+export QT_QPA_PLATFORM=xcb
+
+# El medio en vivo trae un /etc/fstab propio que confunde al particionador.
+if [ -e /etc/fstab ]; then
+    mv /etc/fstab /etc/fstab.orig.calamares
+fi
+
+calamares "$@"
+estado=$?
+
+if [ -e /etc/fstab.orig.calamares ]; then
+    mv /etc/fstab.orig.calamares /etc/fstab
+fi
+exit "${estado}"

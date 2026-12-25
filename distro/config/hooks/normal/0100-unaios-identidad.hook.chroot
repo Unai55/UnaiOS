@@ -1,0 +1,32 @@
+#!/bin/sh
+# Identidad del sistema: UnaiOS se presenta con su propio nombre.
+set -e
+
+# /usr/lib/os-release pertenece al paquete base-files. Se desvía para que las
+# actualizaciones de ese paquete no restauren el archivo original de Debian.
+if ! dpkg-divert --list /usr/lib/os-release | grep -q 'os-release.debian'; then
+    dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+fi
+install -m 0644 /usr/share/unaios/os-release /usr/lib/os-release
+[ -L /etc/os-release ] || ln -sf ../usr/lib/os-release /etc/os-release
+
+. /usr/lib/os-release
+printf '%s \\n \\l\n\n' "${PRETTY_NAME}" > /etc/issue
+printf '%s\n' "${PRETTY_NAME}" > /etc/issue.net
+: > /etc/motd
+
+# Terminal: los usuarios nuevos cargan los ajustes de UnaiOS desde su ~/.bashrc
+if ! grep -q 'unaios/shell/bashrc' /etc/skel/.bashrc 2>/dev/null; then
+    cat >> /etc/skel/.bashrc <<'EOF'
+
+# Ajustes de terminal de UnaiOS (alias, prompt, historial). Borra esta línea para desactivarlos.
+[ -r /usr/share/unaios/shell/bashrc ] && . /usr/share/unaios/shell/bashrc
+EOF
+fi
+
+# Permisos estrictos para la configuración de sudo
+if [ -f /etc/sudoers.d/10-unaios ]; then
+    chown root:root /etc/sudoers.d/10-unaios
+    chmod 0440 /etc/sudoers.d/10-unaios
+    visudo -cf /etc/sudoers.d/10-unaios
+fi

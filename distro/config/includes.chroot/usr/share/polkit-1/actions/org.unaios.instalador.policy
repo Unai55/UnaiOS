@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>UnaiOS</vendor>
+  <action id="org.unaios.instalador">
+    <description>Instalar UnaiOS</description>
+    <description xml:lang="en">Install UnaiOS</description>
+    <message>Se necesitan privilegios de administrador para instalar UnaiOS</message>
+    <message xml:lang="en">Administrator privileges are required to install UnaiOS</message>
+    <icon_name>unaios-installer</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/unaios/instalador-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>

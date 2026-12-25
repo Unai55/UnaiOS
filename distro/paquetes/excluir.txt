@@ -1,0 +1,16 @@
+# Rutas del árbol del sistema que NO van en los paquetes propios (una por
+# línea, sin barra inicial). Lo que solo sirve en el medio de instalación no
+# hace falta ponerlo aquí: sale de ARCHIVOS_DEL_MEDIO (módulo unaios-prepare).
+
+# Pertenece al paquete «plymouth» de Debian; la imagen lo deja ya ajustado.
+etc/plymouth/plymouthd.conf
+
+# Lo cambia el Centro UnaiOS (Seguridad → actualizaciones automáticas): es una
+# preferencia de cada equipo y una actualización no debe pisarla.
+etc/apt/apt.conf.d/20auto-upgrades
+
+# Datos de la imagen, no del paquete.
+usr/share/unaios/build-stamp
+
+# Los propios paquetes, mientras se construye la imagen.
+usr/share/unaios/paquetes

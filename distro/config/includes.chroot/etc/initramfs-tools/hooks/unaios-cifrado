@@ -1,0 +1,96 @@
+#!/bin/sh
+# UnaiOS — textos del arranque cifrado en el idioma del sistema.
+#
+# En un equipo con el disco cifrado, quien pide la contraseña al arrancar es un
+# guion de cryptsetup que viaja dentro del initramfs, y la pide siempre en
+# inglés y con el nombre interno del volumen («Please unlock disk luks-…»).
+# Aquí se cambia ese texto, solo en la copia que va dentro del initramfs, por
+# una frase clara en el idioma del sistema. Lo mismo con el aviso que aparece
+# al volver de la hibernación.
+#
+# Las traducciones son las de distro/traducciones/arranque (las mismas del menú
+# de arranque). Si algo no cuadra con lo esperado no se toca nada y el texto
+# sale como en Debian.
+
+PREREQ=""
+
+prereqs() {
+    echo "${PREREQ}"
+}
+
+case "${1:-}" in
+    prereqs)
+        prereqs
+        exit 0
+        ;;
+esac
+
+[ -n "${DESTDIR:-}" ] && [ -d "${DESTDIR}" ] || exit 0
+
+# ── Idioma del sistema ───────────────────────────────────────────────────────
+# Se lee de /etc/default/locale y no del entorno: quien regenera el initramfs
+# (el instalador, una actualización del núcleo) puede estar trabajando en otro.
+idioma=""
+if [ -r /etc/default/locale ]; then
+    idioma="$(unset LC_ALL LC_MESSAGES LANG
+              . /etc/default/locale >/dev/null 2>&1
+              echo "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}")"
+fi
+# «es_ES.UTF-8» → «es_ES» y «es»; los catálogos propios se llaman «LL@unaios».
+base="${idioma%%.*}"
+base="${base%%@*}"
+lengua="${base%%_*}"
+
+# $1: texto en inglés. Devuelve su traducción, o el mismo texto si no la hay.
+traducir() {
+    traducido=""
+    case "${idioma}" in
+        ""|C|C.*|POSIX) ;;
+        *)
+            if command -v gettext >/dev/null 2>&1; then
+                traducido="$(LC_ALL="${idioma}" LANGUAGE="${base}@unaios:${lengua}@unaios" \
+                    TEXTDOMAIN=grub TEXTDOMAINDIR=/usr/share/locale gettext "$1" 2>/dev/null)" ||
+                    traducido=""
+            fi
+            ;;
+    esac
+    # El texto acaba entre comillas dobles dentro de un guion de consola: no
+    # puede llevar nada que ahí (o en la orden de sed) signifique otra cosa.
+    case "${traducido}" in
+        ""|*'"'*|*'$'*|*'`'*|*'\'*|*'|'*|*'&'*) traducido="$1" ;;
+    esac
+    printf '%s' "${traducido}"
+}
+
+# ── Sustitución ──────────────────────────────────────────────────────────────
+# $1: archivo · $2: texto exacto que trae · $3: texto que se pone en su lugar
+# Si el archivo no trae ese texto, o deja de ser un guion válido, queda intacto.
+sustituir() {
+    [ -f "$1" ] || return 0
+    grep -qF -- "$2" "$1" || return 0
+    copia="$1.unaios"
+    cp -p "$1" "${copia}" || return 0
+    patron="$(printf '%s' "$2" | sed -e 's/[][\\.*^$]/\\&/g')"
+    if sed -i "s|${patron}|$3|" "$1" && sh -n "$1" 2>/dev/null; then
+        rm -f "${copia}"
+    else
+        mv -f "${copia}" "$1"
+    fi
+}
+
+clave="$(traducir "Enter the password of the encrypted disk")"
+reanudar="$(traducir "Resuming from hibernation")"
+
+# Petición de la contraseña del disco.
+sustituir "${DESTDIR}/lib/cryptsetup/functions" \
+    'keyscriptarg="Please unlock disk $CRYPTTAB_NAME: "' \
+    "keyscriptarg=\"${clave}: \""
+# La misma petición cuando una sola contraseña abre varios volúmenes.
+sustituir "${DESTDIR}/lib/cryptsetup/scripts/decrypt_keyctl" \
+    'PROMPT_="Caching passphrase for ${CRYPTTAB_NAME}: "' \
+    "PROMPT_=\"${clave}: \""
+# Aviso al volver de la hibernación.
+sustituir "${DESTDIR}/scripts/local-premount/resume" \
+    'plymouth display-message --text="Resuming from hibernation"' \
+    "plymouth display-message --text=\"${reanudar}\""
+exit 0

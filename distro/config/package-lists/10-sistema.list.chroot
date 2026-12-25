@@ -1,0 +1,167 @@
+# ── Sesión en vivo ───────────────────────────────────────────────────────────
+live-boot
+live-config
+live-config-systemd
+sudo
+
+# ── Arranque ─────────────────────────────────────────────────────────────────
+# Todas las piezas de GRUB que pueden coexistir van ya instaladas; el instalador
+# solo añade el paquete final (grub-pc o grub-efi-amd64) según el firmware.
+grub-common
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+efibootmgr
+mokutil
+os-prober
+plymouth
+plymouth-label
+plymouth-themes
+initramfs-tools
+zstd
+
+# ── Microcódigo y firmware (compatibilidad de hardware) ──────────────────────
+intel-microcode
+amd64-microcode
+firmware-linux-free
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-intel-graphics
+firmware-intel-misc
+firmware-nvidia-graphics
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-libertas
+firmware-sof-signed
+firmware-intel-sound
+bluez-firmware
+
+# ── Servicios base ───────────────────────────────────────────────────────────
+systemd-resolved
+systemd-timesyncd
+systemd-oomd
+systemd-zram-generator
+dbus-broker
+polkitd
+pkexec
+rtkit
+accountsservice
+udisks2
+upower
+power-profiles-daemon
+thermald
+switcheroo-control
+fwupd
+bolt
+cron
+logrotate
+
+# ── Red ──────────────────────────────────────────────────────────────────────
+network-manager
+network-manager-openvpn
+wireguard-tools
+wpasupplicant
+wireless-regdb
+iw
+modemmanager
+usb-modeswitch
+mobile-broadband-provider-info
+avahi-daemon
+libnss-mdns
+bluez
+bluez-obexd
+iputils-ping
+iproute2
+dnsutils
+traceroute
+net-tools
+openssh-client
+
+# ── Sonido y vídeo ───────────────────────────────────────────────────────────
+pipewire-audio
+pipewire-jack
+wireplumber
+alsa-utils
+ffmpeg
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-libav
+gstreamer1.0-pipewire
+libavcodec-extra
+mesa-vulkan-drivers
+mesa-va-drivers
+mesa-vdpau-drivers
+intel-media-va-driver
+i965-va-driver
+vulkan-tools
+mesa-utils
+
+# ── Impresión y escaneado (sin controladores: IPP Everywhere / AirPrint) ─────
+cups
+cups-filters
+cups-pk-helper
+ipp-usb
+sane-airscan
+
+# ── Sistemas de archivos y discos ────────────────────────────────────────────
+cryptsetup
+cryptsetup-initramfs
+# Abre al arrancar los volúmenes cifrados que no son la raíz (intercambio, /home…);
+# en Debian 13 es un paquete aparte y sin él esos volúmenes se quedan cerrados.
+systemd-cryptsetup
+keyutils
+lvm2
+btrfs-progs
+xfsprogs
+f2fs-tools
+e2fsprogs
+dosfstools
+mtools
+exfatprogs
+ntfs-3g
+gdisk
+parted
+util-linux-extra
+smartmontools
+nvme-cli
+hdparm
+
+# ── Seguridad ────────────────────────────────────────────────────────────────
+apparmor
+apparmor-utils
+apparmor-profiles
+ufw
+unattended-upgrades
+libpam-pwquality
+gnupg
+
+# ── Software: APT, Flatpak y tienda ──────────────────────────────────────────
+flatpak
+packagekit
+appstream
+apt-config-icons
+apt-config-icons-large
+
+# ── Idiomas y teclado ────────────────────────────────────────────────────────
+locales
+console-setup
+keyboard-configuration
+tzdata
+manpages
+manpages-es
+hunspell-es
+hunspell-en-us
+hunspell-eu
+hunspell-ca
+hunspell-gl
+
+# ── Máquinas virtuales (integración como invitado) ───────────────────────────
+spice-vdagent
+qemu-guest-agent
+open-vm-tools-desktop

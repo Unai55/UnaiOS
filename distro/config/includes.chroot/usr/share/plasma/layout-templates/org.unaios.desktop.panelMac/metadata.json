@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Barra superior con el menú de la aplicación y un dock centrado abajo",
+        "Description[en]": "Top bar with the application menu and a centred dock at the bottom",
+        "Id": "org.unaios.desktop.panelMac",
+        "License": "GPL-3.0-or-later",
+        "Name": "Estilo macOS",
+        "Name[en]": "macOS style",
+        "Version": "1.0"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "org.kde.plasmashell"
+}

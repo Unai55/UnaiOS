@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+"""UnaiOS — abre un programa de Windows con Wine."""
+
+import sys
+
+from unaios.windows import principal
+
+if __name__ == "__main__":
+    sys.exit(principal())

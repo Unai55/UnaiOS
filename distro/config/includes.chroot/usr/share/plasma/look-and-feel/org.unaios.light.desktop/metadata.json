@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Category": "",
+        "Description": "El aspecto claro de UnaiOS: luminoso y limpio, con barra flotante",
+        "Description[en]": "The light UnaiOS look: bright and clean, with a floating bar",
+        "Id": "org.unaios.light.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "UnaiOS Claro",
+        "Name[en]": "UnaiOS Light",
+        "Version": "1.0"
+    }
+}

@@ -1,0 +1,42 @@
+# UnaiOS — ajustes del terminal para sesiones interactivas.
+# Lo carga ~/.bashrc; para desactivarlo borra allí la línea que lo incluye.
+
+case $- in
+    *i*) ;;
+    *) return ;;
+esac
+
+# Historial amplio, sin duplicados y compartido entre pestañas al cerrar.
+HISTCONTROL=ignoreboth:erasedups
+HISTSIZE=20000
+HISTFILESIZE=40000
+shopt -s histappend checkwinsize globstar 2>/dev/null
+
+# Indicador: usuario@equipo carpeta (rama de git).
+__unaios_rama() {
+    local rama
+    rama=$(git symbolic-ref --short HEAD 2>/dev/null) || return 0
+    printf ' (%s)' "$rama"
+}
+if [ "$(id -u)" -eq 0 ]; then
+    __unaios_color='\[\e[38;2;255;92;122m\]'
+else
+    __unaios_color='\[\e[38;2;91;140;255m\]'
+fi
+PS1="${__unaios_color}\u@\h\[\e[0m\] \[\e[38;2;34;211;197m\]\w\[\e[38;2;140;148;171m\]\$(__unaios_rama)\[\e[0m\] \\$ "
+unset __unaios_color
+
+# Colores y atajos habituales.
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -lh'
+alias la='ls -lAh'
+alias grep='grep --color=auto'
+alias ip='ip -color=auto'
+alias diff='diff --color=auto'
+command -v batcat >/dev/null 2>&1 && alias bat='batcat'
+command -v fdfind >/dev/null 2>&1 && alias fd='fdfind'
+
+# Sugerencias y búsqueda en el historial con Ctrl+R (fzf), si está instalado.
+if [ -r /usr/share/doc/fzf/examples/key-bindings.bash ]; then
+    . /usr/share/doc/fzf/examples/key-bindings.bash
+fi

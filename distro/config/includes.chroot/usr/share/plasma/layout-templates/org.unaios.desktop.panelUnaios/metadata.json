@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Barra flotante con el menú y las aplicaciones centrados",
+        "Description[en]": "Floating bar with the menu and apps centred",
+        "Id": "org.unaios.desktop.panelUnaios",
+        "License": "GPL-3.0-or-later",
+        "Name": "UnaiOS",
+        "Version": "1.0"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "org.kde.plasmashell"
+}

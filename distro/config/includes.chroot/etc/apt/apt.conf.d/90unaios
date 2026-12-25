@@ -1,0 +1,7 @@
+// UnaiOS — ajustes generales del gestor de paquetes.
+
+// Si otra herramienta está usando el gestor, espera en lugar de fallar.
+DPkg::Lock::Timeout "120";
+
+// Reintenta las descargas que fallen por cortes de red.
+Acquire::Retries "3";

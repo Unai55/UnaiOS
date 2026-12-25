@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Programa de Windows
+Name[en]=Windows program
+GenericName=Compatibilidad con Windows (Wine)
+GenericName[en]=Windows compatibility (Wine)
+Comment=Abre programas e instaladores de Windows
+Comment[en]=Open Windows programs and installers
+Exec=unaios-winrun %f
+Icon=unaios-windows
+Terminal=false
+NoDisplay=true
+StartupNotify=true
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/x-msdos-program;application/vnd.microsoft.portable-executable;application/x-msi;application/x-ms-shortcut;application/x-bat;

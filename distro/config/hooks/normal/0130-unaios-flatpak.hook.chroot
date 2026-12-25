@@ -1,0 +1,6 @@
+#!/bin/sh
+# Flathub queda configurado como fuente de aplicaciones de la tienda (Discover).
+set -e
+
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remotes --system

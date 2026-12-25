@@ -1,0 +1,80 @@
+#!/bin/sh
+# Últimos retoques de la imagen.
+set -e
+
+# Paquetes propios (unaios-sistema y unaios-fondos). Sus archivos ya están en
+# su sitio —son los mismos que se han copiado a la imagen—; al instalarlos el
+# sistema queda sabiendo qué versión tiene y recibirá las siguientes como una
+# actualización más. Va lo primero: lo que sigue (precompilar, cachés y marcas
+# de «ya actualizado») tiene que ver los archivos definitivos.
+if ls /usr/share/unaios/paquetes/*.deb >/dev/null 2>&1; then
+    dpkg -i /usr/share/unaios/paquetes/*.deb
+    rm -rf /usr/share/unaios/paquetes
+    dpkg-query -W -f='Paquete propio: ${Package} ${Version} (${db:Status-Abbrev})\n' unaios-sistema unaios-fondos
+fi
+
+# Python precompilado: un gancho anterior borra los .pyc; sin ellos cada
+# programa en Python (incluido el Centro UnaiOS) tardaría más en abrirse.
+python3 -m compileall -q -j 0 /usr/lib/python3 /usr/lib/unaios 2>/dev/null || true
+PYLIB=$(python3 -c 'import sysconfig; print(sysconfig.get_path("stdlib"))')
+python3 -m compileall -q -j 0 "${PYLIB}" 2>/dev/null || true
+
+# Cachés de iconos, tipos de archivo y tipografías ya calculadas.
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f -q /usr/share/icons/hicolor || true
+fi
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications || true
+fi
+if command -v update-mime-database >/dev/null 2>&1; then
+    update-mime-database /usr/share/mime || true
+fi
+fc-cache -f >/dev/null 2>&1 || true
+
+# Información de la compilación
+PACKAGES=$(dpkg-query -W -f='${binary:Package}\n' | wc -l)
+. /usr/lib/os-release
+cat > /usr/share/unaios/build-info <<EOF
+NAME=${NAME}
+VERSION=${VERSION_ID}
+BUILD_DATE=$(date -u +%Y-%m-%d)
+PACKAGES=${PACKAGES}
+KERNEL=$(ls /lib/modules | sort -V | tail -n 1)
+EOF
+
+# Resolución de nombres: /etc/resolv.conf debe apuntar a systemd-resolved.
+# Durante la compilación live-build lo sustituye por una copia para tener red
+# y al terminar restaura «resolv.conf.orig»; por eso se deja ahí el enlace.
+if [ -e /usr/lib/systemd/systemd-resolved ]; then
+    ln -sfn ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf.orig
+fi
+# Copia de la configuración de red del equipo que compila: no pinta nada aquí.
+rm -f /etc/.resolv.conf.systemd-resolved.bak
+
+# Historiales de cambios de cada paquete: 60 MB que ya vienen comprimidos (no
+# encogen en la imagen) y que casi nadie lee. Se conservan las licencias y el
+# resto de la documentación; «apt changelog PAQUETE» los sigue mostrando.
+find /usr/share/doc -type f \( -iname 'changelog*' -o -iname 'NEWS.gz' -o -iname 'NEWS.Debian.gz' \) \
+    ! -path '/usr/share/doc/HTML/*' -delete 2>/dev/null || true
+
+apt-get clean
+rm -rf /tmp/* /var/tmp/* 2>/dev/null || true
+
+# Marcas de «ya actualizado». Sin ellas systemd cree en cada arranque del
+# medio de instalación (y en el primero del equipo instalado) que /usr acaba
+# de cambiar, y vuelve a generar la caché de bibliotecas, la base de hardware
+# y el catálogo del registro: más de diez segundos perdidos. Todo eso se deja
+# hecho aquí. Debe ser lo último del gancho: la marca vale mientras sea más
+# reciente que /usr.
+ldconfig
+if [ ! -e /usr/lib/udev/hwdb.bin ] && [ ! -e /etc/udev/hwdb.bin ]; then
+    systemd-hwdb --usr update 2>/dev/null || true
+fi
+journalctl --update-catalog 2>/dev/null || true
+for marca in /etc/.updated /var/.updated; do
+    {
+        echo "# Creado al construir la imagen de UnaiOS (equivale a systemd-update-done)."
+        echo "# Véase man:systemd-update-done.service(8)."
+        echo "TIMESTAMP_NSEC=$(date +%s%N)"
+    } > "${marca}"
+done

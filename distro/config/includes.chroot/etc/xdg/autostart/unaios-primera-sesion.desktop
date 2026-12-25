@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=UnaiOS (primera sesión)
+Name[en]=UnaiOS (first session)
+Comment=Aplica los ajustes iniciales de cada usuario, una sola vez
+Exec=/usr/lib/unaios/primera-sesion
+Icon=unaios-logo
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

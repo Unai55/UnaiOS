@@ -1,0 +1,7 @@
+# UnaiOS — suelta el disco de destino al terminar la instalación (véase main.py).
+---
+type:       "job"
+name:       "unaios-cerrar"
+interface:  "python"
+script:     "main.py"
+noconfig:   true

@@ -1,0 +1,49 @@
+# UnaiOS — aspecto del instalador.
+# Las imágenes (logo.png, icon.png, welcome.png, slide-bg.jpg) las genera
+# branding/generate.py al compilar la imagen.
+---
+componentName:  unaios
+
+# Pantalla de bienvenida con la imagen de UnaiOS en grande.
+welcomeStyleCalamares:  false
+welcomeExpandingLogo:   true
+
+windowExpanding:    normal
+windowSize:         1024px,680px
+windowPlacement:    center
+
+sidebar:    widget
+navigation: widget
+
+strings:
+    productName:         UnaiOS
+    shortProductName:    UnaiOS
+    # La versión la escribe la compilación a partir de distro/unaios.conf.
+    version:             1.0.1 «Alba»
+    shortVersion:        "1.0.1"
+    versionedName:       UnaiOS 1.0.1 «Alba»
+    shortVersionedName:  UnaiOS 1.0.1
+    bootloaderEntryName: UnaiOS
+    # UnaiOS no tiene todavía páginas en línea; los botones correspondientes
+    # están desactivados en modules/welcome.conf.
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+# Pase de diapositivas que se muestra mientras se copia el sistema.
+slideshow:      "show.qml"
+slideshowAPI:   2
+
+# Colores de la barra lateral (los de la identidad de UnaiOS).
+style:
+    SidebarBackground:        "#0B1020"
+    SidebarText:              "#C9D1E6"
+    SidebarTextCurrent:       "#FFFFFF"
+    SidebarBackgroundCurrent: "#5B8CFF"

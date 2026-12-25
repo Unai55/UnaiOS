@@ -1,0 +1,8 @@
+[services][org.kde.krunner.desktop]
+_launch=Alt+Space\tAlt+F2\tSearch\tMeta+R
+
+[services][org.kde.plasma-systemmonitor.desktop]
+_launch=Meta+Esc\tCtrl+Shift+Esc
+
+[services][systemsettings.desktop]
+_launch=Tools\tMeta+I

@@ -1,0 +1,21 @@
+# Entorno de compilación (distro WSL, cachés) e imágenes generadas
+/.builder/
+/out/
+
+# Clave privada con la que se firma el repositorio de actualizaciones.
+# No debe salir nunca de este equipo.
+/.claves/
+
+# Ajustes locales de herramientas
+/.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editores y sistema
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini

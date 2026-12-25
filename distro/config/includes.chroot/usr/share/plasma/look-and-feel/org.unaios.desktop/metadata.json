@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Category": "",
+        "Description": "El aspecto oscuro de UnaiOS: azul sobre tinta, con barra flotante",
+        "Description[en]": "The dark UnaiOS look: blue on ink, with a floating bar",
+        "Id": "org.unaios.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "UnaiOS Oscuro",
+        "Name[en]": "UnaiOS Dark",
+        "Version": "1.0"
+    }
+}

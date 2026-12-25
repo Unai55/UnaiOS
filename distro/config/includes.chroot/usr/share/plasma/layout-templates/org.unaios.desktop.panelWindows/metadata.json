@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Barra de tareas clásica: menú a la izquierda y ventanas con su nombre",
+        "Description[en]": "Classic taskbar: menu on the left and windows with their titles",
+        "Id": "org.unaios.desktop.panelWindows",
+        "License": "GPL-3.0-or-later",
+        "Name": "Estilo Windows clásico",
+        "Name[en]": "Classic Windows style",
+        "Version": "1.0"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "org.kde.plasmashell"
+}

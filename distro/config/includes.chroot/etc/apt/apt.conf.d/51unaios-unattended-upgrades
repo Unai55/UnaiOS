@@ -1,0 +1,16 @@
+// UnaiOS — qué se instala solo: correcciones de seguridad y de estabilidad.
+Unattended-Upgrade::Origins-Pattern {
+    "origin=Debian,codename=${distro_codename},label=Debian";
+    "origin=Debian,codename=${distro_codename}-updates";
+    "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+    // Mejoras y correcciones propias de UnaiOS (su repositorio de actualizaciones).
+    "origin=UnaiOS";
+};
+
+// Limpia núcleos y dependencias que ya no hacen falta.
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-New-Unused-Dependencies "true";
+
+// Nunca reinicia por su cuenta ni gasta datos en conexiones de uso medido.
+Unattended-Upgrade::Automatic-Reboot "false";
+Unattended-Upgrade::Skip-Updates-On-Metered-Connections "true";

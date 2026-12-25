@@ -1,0 +1,28 @@
+#!/bin/sh
+# UnaiOS: la entrada «Configuración del firmware UEFI» en el idioma del menú.
+#
+# El guion de GRUB que la crea (30_uefi-firmware) escribe su rótulo siempre en
+# inglés. UnaiOS lo deja instalado pero sin permiso de ejecución (con
+# dpkg-statoverride, para que las actualizaciones lo respeten) y lo llama desde
+# aquí cambiando solo el rótulo. Si vuelve a ser ejecutable, este guion no
+# hace nada y la entrada sale como en Debian:
+#   sudo dpkg-statoverride --remove /etc/grub.d/30_uefi-firmware
+#   sudo chmod 755 /etc/grub.d/30_uefi-firmware && sudo update-grub
+set -e
+
+ORIGINAL=/etc/grub.d/30_uefi-firmware
+
+[ -f "${ORIGINAL}" ] || exit 0
+[ ! -x "${ORIGINAL}" ] || exit 0
+
+export TEXTDOMAIN=grub
+export TEXTDOMAINDIR=/usr/share/locale
+export pkgdatadir="${pkgdatadir:-/usr/share/grub}"
+
+# shellcheck disable=SC1091
+. "${pkgdatadir}/grub-mkconfig_lib"
+
+rotulo="$(gettext "UEFI Firmware Settings" | grub_quote | sed -e 's/[\\&|]/\\&/g')"
+salida="$(sh "${ORIGINAL}")"
+printf '%s\n' "${salida}" |
+    sed -e "s|^\\([[:space:]]*menuentry \\)'UEFI Firmware Settings'|\\1'${rotulo}'|"

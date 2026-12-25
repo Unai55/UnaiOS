@@ -1,0 +1,13 @@
+/* UnaiOS — retoques de estilo del instalador.
+ *
+ * Calamares dibuja la leyenda de las particiones (nombre en negro, tamaño en
+ * gris) con colores fijos, pensados para un tema claro. Con el tema oscuro de
+ * UnaiOS no se leería, así que se le da una tarjeta clara de fondo. La leyenda
+ * se llama de una forma en la pantalla de elección («partitionLabel») y de
+ * otra en la del particionado manual («partitionLabelsView»). */
+#partitionLabel,
+#partitionLabelsView {
+    background-color: #F2F4FA;
+    border: 1px solid #C9D1E4;
+    border-radius: 8px;
+}

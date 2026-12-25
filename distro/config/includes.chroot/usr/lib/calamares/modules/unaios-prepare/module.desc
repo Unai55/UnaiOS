@@ -1,0 +1,7 @@
+# UnaiOS — adapta el sistema recién copiado al equipo (véase main.py).
+---
+type:       "job"
+name:       "unaios-prepare"
+interface:  "python"
+script:     "main.py"
+noconfig:   true

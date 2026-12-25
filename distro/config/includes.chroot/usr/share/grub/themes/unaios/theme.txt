@@ -1,0 +1,78 @@
+# UnaiOS — tema del menú de arranque (GRUB).
+# Las imágenes y las fuentes .pf2 las genera branding/generate.py.
+
+title-text: ""
+desktop-image: "background.png"
+desktop-image-scale-method: "crop"
+desktop-image-h-align: "center"
+desktop-image-v-align: "center"
+desktop-color: "#0B1020"
+
+message-font: "Inter Regular 14"
+message-color: "#E6EAF5"
+message-bg-color: "#0B1020"
+
+terminal-font: "JetBrains Mono Regular 14"
+terminal-box: "terminal_box_*.png"
+terminal-left: "12%"
+terminal-top: "12%"
+terminal-width: "76%"
+terminal-height: "76%"
+terminal-border: "14"
+
+# «item_height» coincide con el alto de las piezas select_*.png (branding/generate.py).
+# El ancho deja sitio a la entrada más larga que genera «update-grub»
+# («…, con Linux 6.12.x-amd64 (modo de recuperación)») en cualquier idioma.
++ boot_menu {
+    left = 50%-400
+    top = 40%
+    width = 800
+    height = 60%-150
+    item_font = "Inter Regular 18"
+    selected_item_font = "Inter SemiBold Regular 18"
+    item_color = "#AEB7D0"
+    selected_item_color = "#FFFFFF"
+    item_height = 46
+    item_padding = 16
+    item_spacing = 6
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = false
+}
+
+# Cuenta atrás: GRUB le da siempre 28 px de alto como mínimo; las piezas
+# progress_bar_*.png dejan visible solo una línea fina en el centro.
++ progress_bar {
+    id = "__timeout__"
+    left = 50%-160
+    top = 100%-128
+    width = 320
+    height = 28
+    bar_style = "progress_bar_*.png"
+    highlight_style = "progress_highlight_*.png"
+}
+
++ label {
+    id = "__timeout__"
+    left = 0
+    top = 100%-100
+    width = 100%
+    height = 22
+    align = "center"
+    text = "Inicio automático en %d s"
+    color = "#8C94AB"
+    font = "Inter Regular 14"
+}
+
++ label {
+    left = 0
+    top = 100%-46
+    width = 100%
+    height = 22
+    align = "center"
+    text = "↑ ↓  elegir       Intro  iniciar       E  editar       C  consola"
+    color = "#6B7490"
+    font = "Inter Regular 14"
+}

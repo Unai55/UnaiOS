@@ -1,0 +1,56 @@
+#!/bin/sh
+# UnaiOS: activa el tema gráfico del menú de arranque.
+#
+# El tema se copia a /boot/grub para que el cargador lo alcance aunque el
+# sistema esté en un disco cifrado. Con Secure Boot, GRUB solo admite las
+# fuentes que lleva integradas, así que las propias se cargan si no está activo.
+set -e
+
+ORIGEN=/usr/share/grub/themes/unaios
+DESTINO=/boot/grub/themes/unaios
+
+[ -f "${ORIGEN}/theme.txt" ] || exit 0
+[ -d /boot/grub ] || exit 0
+
+mkdir -p /boot/grub/themes
+rm -rf "${DESTINO}"
+cp -r "${ORIGEN}" "${DESTINO}"
+
+export TEXTDOMAIN=grub
+export TEXTDOMAINDIR=/usr/share/locale
+
+# shellcheck disable=SC1091
+. "${pkgdatadir:-/usr/share/grub}/grub-mkconfig_lib"
+
+# Los dos rótulos del tema (cuenta atrás y ayuda de teclas) se escriben en el
+# idioma con el que se genera el menú. Las traducciones están en el catálogo
+# propio de UnaiOS (/usr/share/locale/LL@unaios); sin él, quedan en inglés.
+rotulo() {
+    gettext "$1" | tr -d '"' | sed -e 's/[\\&|]/\\&/g'
+}
+cuenta="$(rotulo "Starting automatically in %d s")"
+teclas="$(rotulo "↑ ↓  select       Enter  boot       E  edit       C  console")"
+sed -i -e "s|^\\([[:space:]]*text = \\)\".*%d.*\"\$|\\1\"${cuenta}\"|" \
+       -e "s|^\\([[:space:]]*text = \\)\"↑ ↓ .*\"\$|\\1\"${teclas}\"|" \
+    "${DESTINO}/theme.txt"
+
+dispositivo="$(${grub_probe:-grub-probe} --target=device "${DESTINO}/theme.txt")"
+ruta="$(make_system_path_relative_to_its_root "${DESTINO}")"
+
+gettext_printf "UnaiOS boot theme: %s\\n" "${DESTINO}" >&2
+
+prepare_grub_to_access_device "${dispositivo}"
+cat <<EOF
+if [ "\${lockdown}" != "y" ]; then
+EOF
+for fuente in "${DESTINO}"/*.pf2; do
+    [ -f "${fuente}" ] || continue
+    echo "    loadfont (\$root)${ruta}/$(basename "${fuente}")"
+done
+cat <<EOF
+fi
+insmod gfxmenu
+insmod png
+set theme=(\$root)${ruta}/theme.txt
+export theme
+EOF

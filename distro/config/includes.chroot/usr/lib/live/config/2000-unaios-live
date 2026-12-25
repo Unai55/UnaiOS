@@ -1,0 +1,121 @@
+#!/bin/sh
+# UnaiOS — ajustes de la sesión en vivo.
+# live-config lo ejecuta al arrancar desde el medio de instalación; en un
+# sistema instalado no se ejecuta nunca, y nada de lo que escribe llega al
+# disco al instalar (el instalador copia la imagen original, no estos cambios).
+
+. /usr/lib/live/config.sh
+
+Cmdline ()
+{
+	for _PARAMETER in ${LIVE_CONFIG_CMDLINE}
+	do
+		case "${_PARAMETER}" in
+			live-config.username=*|username=*)
+				LIVE_USERNAME="${_PARAMETER#*username=}"
+				;;
+			live-config.noautologin|noautologin)
+				LIVE_CONFIG_NOAUTOLOGIN="true"
+				;;
+			nomodeset)
+				UNAIOS_GRAFICOS_SEGUROS="true"
+				;;
+		esac
+	done
+}
+
+Init ()
+{
+	if component_was_executed "unaios-live"
+	then
+		exit 0
+	fi
+
+	echo -n " unaios-live"
+}
+
+Config ()
+{
+	LIVE_USERNAME="${LIVE_USERNAME:-live}"
+
+	# Entrada directa al escritorio. En el modo gráfico seguro se usa la
+	# sesión X11, que funciona incluso sin controlador de vídeo.
+	_SESION="plasma.desktop"
+	if [ "${UNAIOS_GRAFICOS_SEGUROS}" = "true" ] && [ -e /usr/share/xsessions/plasmax11.desktop ]
+	then
+		_SESION="plasmax11.desktop"
+	fi
+	if [ "${LIVE_CONFIG_NOAUTOLOGIN}" != "true" ]
+	then
+		cat > /etc/sddm.conf << EOF
+[Autologin]
+User=${LIVE_USERNAME}
+Session=${_SESION}
+Relogin=false
+EOF
+	fi
+
+	# El usuario de prueba administra el equipo sin contraseña (por ejemplo,
+	# para abrir el instalador).
+	mkdir -p /etc/polkit-1/rules.d
+	cat > /etc/polkit-1/rules.d/49-unaios-live.rules << EOF
+// UnaiOS, sesión en vivo: el usuario de prueba no necesita contraseña.
+polkit.addRule(function(action, subject) {
+    if (subject.user == "${LIVE_USERNAME}" && subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});
+EOF
+	chmod 0644 /etc/polkit-1/rules.d/49-unaios-live.rules
+
+	_HOME="$(getent passwd "${LIVE_USERNAME}" | cut -d: -f6)"
+	if [ -n "${_HOME}" ] && [ -d "${_HOME}" ]
+	then
+		mkdir -p "${_HOME}/.config/autostart"
+
+		# Sin bloqueo de pantalla ni suspensión: estorban mientras se instala.
+		cat > "${_HOME}/.config/kscreenlockerrc" << EOF
+[Daemon]
+Autolock=false
+LockOnResume=false
+EOF
+		cat > "${_HOME}/.config/powerdevilrc" << EOF
+[AC][SuspendAndShutdown]
+AutoSuspendAction=0
+
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=0
+
+[LowBattery][SuspendAndShutdown]
+AutoSuspendAction=0
+EOF
+
+		# La sesión entra sin contraseña: no hay con qué abrir la cartera.
+		cat > "${_HOME}/.config/kwalletrc" << EOF
+[Wallet]
+Enabled=false
+First Use=false
+EOF
+
+		# Nada de indexar archivos ni buscar actualizaciones en un medio de solo lectura.
+		cat > "${_HOME}/.config/baloofilerc" << EOF
+[Basic Settings]
+Indexing-Enabled=false
+EOF
+		cat > "${_HOME}/.config/autostart/org.kde.discover.notifier.desktop" << EOF
+[Desktop Entry]
+Type=Application
+Name=Discover Notifier
+Hidden=true
+EOF
+
+		chown -R "${LIVE_USERNAME}:${LIVE_USERNAME}" "${_HOME}/.config"
+	fi
+
+	# Creating state file
+	touch /var/lib/live/config/unaios-live
+}
+
+Cmdline
+Init
+Config

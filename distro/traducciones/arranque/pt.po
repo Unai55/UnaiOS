@@ -1,0 +1,99 @@
+# UnaiOS — textos del menú de arranque: Português.
+#
+# El GRUB de Debian 13 no trae traducidas las entradas que genera
+# «update-grub»; este catálogo las aporta, junto con los rótulos propios
+# de UnaiOS. Se compila con tools/catalogos.py al construir la imagen.
+# Para añadir un idioma, copia este archivo con el código del nuevo
+# (por ejemplo «nl.po») y traduce cada «msgstr».
+#
+# «%s» y «%d» son huecos que se rellenan al generar el menú: deben
+# conservarse, y en el mismo orden. «\\n» es un salto de línea que
+# interpreta «printf»: se escribe tal cual.
+msgid ""
+msgstr ""
+"Project-Id-Version: unaios-arranque 1.0\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ── Entradas del menú de arranque ──
+
+msgid "%s, with Linux %s"
+msgstr "%s, com Linux %s"
+
+msgid "%s, with Linux %s (%s)"
+msgstr "%s, com Linux %s (%s)"
+
+msgid "recovery mode"
+msgstr "modo de recuperação"
+
+msgid "Advanced options for %s"
+msgstr "Opções avançadas para %s"
+
+msgid "(on %s)"
+msgstr "(em %s)"
+
+msgid "(32-bit)"
+msgstr "(32 bits)"
+
+msgid "(64-bit)"
+msgstr "(64 bits)"
+
+msgid "UEFI Firmware Settings"
+msgstr "Definições do firmware UEFI"
+
+# ── Rótulos del tema (cuenta atrás y ayuda de teclas) ──
+
+msgid "Starting automatically in %d s"
+msgstr "Início automático em %d s"
+
+msgid "↑ ↓  select       Enter  boot       E  edit       C  console"
+msgstr "↑ ↓  escolher       Enter  iniciar       E  editar       C  consola"
+
+# ── Mensajes al elegir una entrada ──
+
+msgid "Loading Linux %s ..."
+msgstr "A carregar o Linux %s..."
+
+msgid "Loading initial ramdisk ..."
+msgstr "A carregar o ramdisk inicial..."
+
+# ── Mensajes de «update-grub» en el terminal ──
+
+msgid "Generating grub configuration file ..."
+msgstr "A gerar o ficheiro de configuração do GRUB..."
+
+msgid "Found linux image: %s\\n"
+msgstr "Imagem de Linux encontrada: %s\\n"
+
+msgid "Found initrd image: %s\\n"
+msgstr "Imagem de initrd encontrada: %s\\n"
+
+msgid "Found %s on %s\\n"
+msgstr "Encontrado: %s em %s\\n"
+
+msgid "Adding boot menu entry for UEFI Firmware Settings ...\\n"
+msgstr "A adicionar a entrada das definições do firmware UEFI...\\n"
+
+msgid "done"
+msgstr "concluído"
+
+msgid "Warning:"
+msgstr "Aviso:"
+
+msgid "os-prober will be executed to detect other bootable partitions.\\nIts output will be used to detect bootable binaries on them and create new boot entries."
+msgstr "O os-prober será executado para detetar outras partições de arranque.\\nO resultado será usado para criar as entradas de arranque dos outros sistemas."
+
+msgid "UnaiOS boot theme: %s\\n"
+msgstr "Tema de arranque do UnaiOS: %s\\n"
+
+msgid "Other operating systems found: the boot menu will be shown.\\n"
+msgstr "Foram detetados outros sistemas: o menu de arranque ficará visível.\\n"
+
+# Start-up of a computer with an encrypted disk (see etc/initramfs-tools/hooks/unaios-cifrado).
+msgid "Enter the password of the encrypted disk"
+msgstr "Introduza a palavra-passe do disco encriptado"
+
+msgid "Resuming from hibernation"
+msgstr "A retomar após a hibernação"

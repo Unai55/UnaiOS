@@ -1,0 +1,183 @@
+#!/usr/bin/python3 -I
+"""UnaiOS — tareas de administración.
+
+Lo ejecutan como root el Centro UnaiOS y la orden «unai» a través de pkexec,
+que antes pide permiso a un administrador. Solo admite las tareas de la lista
+de abajo, con sus argumentos comprobados: nunca ejecuta órdenes arbitrarias.
+"""
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+try:
+    from unaios.i18n import _
+except ImportError:  # el ayudante debe funcionar aunque falte el resto
+    def _(texto):
+        return texto
+
+IDIOMA = os.environ.get("LANG", "")
+ENTORNO = {
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    "HOME": "/root",
+    "DEBIAN_FRONTEND": "noninteractive",
+    "LANG": IDIOMA if re.fullmatch(r"[A-Za-z0-9_.@-]{1,32}", IDIOMA) else "C.UTF-8",
+}
+APT = ["apt-get", "-y", "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
+NOMBRE_DE_PAQUETE = re.compile(r"[a-z0-9][a-z0-9+.\-]{1,62}(:[a-z0-9]{2,12})?")
+AUTO = "/etc/apt/apt.conf.d/20auto-upgrades"
+GRUB_USUARIO = "/etc/default/grub.d/60-unaios-usuario.cfg"
+
+
+def correr(*orden, titulo=""):
+    if titulo:
+        print("\n==> %s" % titulo, flush=True)
+    try:
+        return subprocess.call(list(orden), env=ENTORNO, stdin=subprocess.DEVNULL)
+    except FileNotFoundError:
+        print(_("No está instalado: %s") % orden[0], flush=True)
+        return 127
+
+
+def en_vivo():
+    try:
+        with open("/proc/cmdline", encoding="utf-8") as archivo:
+            return "boot=live" in archivo.read().split()
+    except OSError:
+        return False
+
+
+def escribir(ruta, texto):
+    temporal = ruta + ".nuevo"
+    with open(temporal, "w", encoding="utf-8") as archivo:
+        archivo.write(texto)
+    os.chmod(temporal, 0o644)
+    os.replace(temporal, ruta)
+
+
+def solo_instalado(tarea):
+    if en_vivo():
+        print(_("«%s» no está disponible en la sesión de prueba: instala UnaiOS primero.") % tarea)
+        return False
+    return True
+
+
+# ── Tareas ───────────────────────────────────────────────────────────────────
+
+def actualizar(argumentos):
+    if not solo_instalado("actualizar"):
+        return 1
+    estado = correr("apt-get", "update", titulo=_("Buscando actualizaciones"))
+    estado = correr(*APT, "dist-upgrade", titulo=_("Instalando las actualizaciones del sistema")) or estado
+    if shutil.which("flatpak", path=ENTORNO["PATH"]):
+        correr("flatpak", "update", "--system", "-y", "--noninteractive",
+               titulo=_("Actualizando las aplicaciones de Flatpak"))
+    correr(*APT, "autoremove", "--purge", titulo=_("Retirando lo que ya no hace falta"))
+    print("\n" + (_("Sistema actualizado.") if estado == 0 else _("La actualización ha terminado con errores.")))
+    return estado
+
+
+def limpiar(argumentos):
+    correr(*APT, "autoremove", "--purge", titulo=_("Retirando paquetes que ya no hacen falta"))
+    correr("apt-get", "clean", titulo=_("Vaciando la caché de paquetes descargados"))
+    correr("journalctl", "--vacuum-time=14d", titulo=_("Recortando los registros antiguos"))
+    if shutil.which("flatpak", path=ENTORNO["PATH"]):
+        correr("flatpak", "uninstall", "--system", "--unused", "-y", "--noninteractive",
+               titulo=_("Retirando componentes de Flatpak sin uso"))
+    print("\n" + _("Limpieza terminada."))
+    return 0
+
+
+def paquetes_validos(nombres):
+    if not nombres or len(nombres) > 40:
+        print(_("Indica entre 1 y 40 paquetes."))
+        return False
+    for nombre in nombres:
+        if not NOMBRE_DE_PAQUETE.fullmatch(nombre):
+            print(_("Nombre de paquete no válido: %s") % nombre)
+            return False
+    return True
+
+
+def instalar(argumentos):
+    if not paquetes_validos(argumentos):
+        return 2
+    correr("apt-get", "update", "-q", titulo=_("Actualizando el catálogo de software"))
+    return correr(*APT, "install", "--", *argumentos, titulo=_("Instalando"))
+
+
+def quitar(argumentos):
+    if not paquetes_validos(argumentos):
+        return 2
+    return correr(*APT, "remove", "--", *argumentos, titulo=_("Desinstalando"))
+
+
+def cortafuegos(argumentos):
+    if argumentos == ["activar"]:
+        return correr("ufw", "--force", "enable")
+    if argumentos == ["desactivar"]:
+        return correr("ufw", "disable")
+    return uso()
+
+
+def actualizaciones_auto(argumentos):
+    if argumentos not in (["activar"], ["desactivar"]):
+        return uso()
+    valor = "1" if argumentos == ["activar"] else "0"
+    escribir(AUTO, (
+        "// UnaiOS — actualizaciones automáticas de seguridad.\n"
+        "// Se activan o desactivan desde el Centro UnaiOS → Seguridad.\n"
+        'APT::Periodic::Update-Package-Lists "1";\n'
+        'APT::Periodic::Unattended-Upgrade "%s";\n'
+        'APT::Periodic::Download-Upgradeable-Packages "%s";\n'
+        'APT::Periodic::AutocleanInterval "7";\n') % (valor, valor))
+    return 0
+
+
+def arranque(argumentos):
+    """Menú de arranque visible unos segundos («menu») o arranque directo («rapido»)."""
+    if argumentos not in (["menu"], ["rapido"]):
+        return uso()
+    if not solo_instalado("arranque"):
+        return 1
+    if argumentos == ["menu"]:
+        escribir(GRUB_USUARIO, (
+            "# Generado por el Centro UnaiOS: muestra el menú de arranque.\n"
+            "GRUB_TIMEOUT=5\n"
+            "GRUB_TIMEOUT_STYLE=menu\n"))
+    elif os.path.exists(GRUB_USUARIO):
+        os.remove(GRUB_USUARIO)
+    return correr("update-grub", titulo=_("Actualizando el menú de arranque"))
+
+
+TAREAS = {
+    "actualizar": actualizar,
+    "limpiar": limpiar,
+    "instalar": instalar,
+    "quitar": quitar,
+    "cortafuegos": cortafuegos,
+    "actualizaciones-auto": actualizaciones_auto,
+    "arranque": arranque,
+}
+
+
+def uso():
+    print("unaios-admin: " + _("tarea no reconocida. Usa la orden «unai» o el Centro UnaiOS."), file=sys.stderr)
+    return 2
+
+
+def principal(argumentos):
+    if os.geteuid() != 0:
+        print(_("Esta herramienta la ejecuta el sistema con permiso de administrador: usa «unai»."), file=sys.stderr)
+        return 1
+    if not argumentos or argumentos[0] not in TAREAS:
+        return uso()
+    os.chdir("/")
+    os.umask(0o022)
+    return TAREAS[argumentos[0]](argumentos[1:])
+
+
+if __name__ == "__main__":
+    sys.exit(principal(sys.argv[1:]))

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenida a UnaiOS
+Name[en]=Welcome to UnaiOS
+Comment=Muestra el Centro UnaiOS la primera vez que se inicia sesión
+Exec=unaios-hub --bienvenida --una-vez
+Icon=unaios-hub
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

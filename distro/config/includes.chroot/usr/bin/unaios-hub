@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+"""Centro UnaiOS."""
+
+import sys
+
+from unaios.hub import principal
+
+if __name__ == "__main__":
+    sys.exit(principal())

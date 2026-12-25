@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=UnaiOS (sesión en vivo)
+Comment=Prepara el escritorio del medio de instalación
+Exec=/usr/lib/unaios/sesion-en-vivo
+Icon=unaios-logo
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

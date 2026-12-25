@@ -1,0 +1,15 @@
+# UnaiOS — consola lista para la pantalla de acceso.
+#
+# Se ejecuta una vez, cuando la animación de arranque ya ha recibido la orden
+# de cerrarse y antes de que arranque la pantalla de acceso (la arrastra
+# sddm.service desde /usr/lib/systemd/system/sddm.service.d/10-unaios.conf,
+# así que no hace falta activarla). El porqué está explicado en el guion.
+[Unit]
+Description=Consola preparada para la pantalla de acceso
+After=plymouth-quit.service systemd-user-sessions.service
+ConditionPathExists=/dev/tty0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/unaios/consola-lista
+TimeoutStartSec=15

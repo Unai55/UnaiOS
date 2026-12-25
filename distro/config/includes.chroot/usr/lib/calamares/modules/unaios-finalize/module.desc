@@ -1,0 +1,7 @@
+# UnaiOS — remates tras instalar el cargador de arranque (véase main.py).
+---
+type:       "job"
+name:       "unaios-finalize"
+interface:  "python"
+script:     "main.py"
+noconfig:   true

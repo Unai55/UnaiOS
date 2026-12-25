@@ -1,0 +1,28 @@
+#!/bin/sh
+# Arranque: animación propia y disco RAM inicial regenerado con ella.
+set -e
+
+TEMA=/usr/share/plymouth/themes/unaios
+if [ -f "${TEMA}/unaios.plymouth" ]; then
+    # Indicadores de teclado y de Bloq Mayús para la petición de contraseña
+    # del cifrado de disco: se reutilizan los del tema estándar.
+    for imagen in keymap-render.png keyboard.png capslock.png; do
+        if [ ! -e "${TEMA}/${imagen}" ] && [ -e "/usr/share/plymouth/themes/spinner/${imagen}" ]; then
+            cp "/usr/share/plymouth/themes/spinner/${imagen}" "${TEMA}/${imagen}"
+        fi
+    done
+    if ! grep -q '^Theme=unaios' /etc/plymouth/plymouthd.conf 2>/dev/null; then
+        plymouth-set-default-theme unaios
+    fi
+fi
+
+# La entrada «Configuración del firmware UEFI» del menú de arranque la escribe
+# /etc/grub.d/30_unaios-firmware, traducida, a partir del guion de GRUB; este
+# se queda sin permiso de ejecución para que la entrada no salga dos veces.
+# Con dpkg-statoverride las actualizaciones de GRUB respetan el cambio.
+if [ -f /etc/grub.d/30_uefi-firmware ] && [ -x /etc/grub.d/30_unaios-firmware ] &&
+        ! dpkg-statoverride --list /etc/grub.d/30_uefi-firmware >/dev/null 2>&1; then
+    dpkg-statoverride --update --add root root 0644 /etc/grub.d/30_uefi-firmware
+fi
+
+update-initramfs -u -k all

@@ -1,0 +1,9 @@
+# ── Instalador gráfico ───────────────────────────────────────────────────────
+# Se elimina automáticamente del sistema una vez instalado.
+calamares
+squashfs-tools
+kpartx
+
+# «setxkbmap»: con él aplica el instalador la distribución de teclado elegida
+# (ya viene con el escritorio; aquí consta que el instalador lo necesita).
+x11-xkb-utils

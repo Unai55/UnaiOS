@@ -1,0 +1,109 @@
+#!/bin/sh
+# unaios-sistema — después de instalar o actualizar el paquete.
+#
+# Los archivos ya están en su sitio; aquí solo se avisa a quien tiene que
+# volver a leerlos (el menú de arranque, el disco de arranque inicial…) y solo
+# cuando lo suyo ha cambiado. Mientras se construye la imagen no hay sistema
+# en marcha y no se ejecuta nada: de eso se ocupan los ganchos de la imagen.
+set -e
+
+[ "$1" = configure ] || exit 0
+
+ESTADO=/var/lib/unaios
+PASOS=/usr/lib/unaios/actualizaciones
+HECHOS="${ESTADO}/actualizaciones-hechas"
+mkdir -p "${ESTADO}"
+
+# Dónde se está ejecutando: «construccion» (imagen a medio hacer), «vivo»
+# (sistema en vivo, donde nada es permanente) o «instalado».
+LUGAR=construccion
+if [ -d /run/systemd/system ]; then
+    LUGAR=instalado
+    if [ -d /run/live/medium ] || grep -qw 'boot=live' /proc/cmdline 2>/dev/null; then
+        LUGAR=vivo
+    fi
+fi
+
+huella() {
+    # Huella del contenido de las rutas dadas; las que no existen no cuentan.
+    for ruta in "$@"; do
+        if [ -e "${ruta}" ]; then
+            find "${ruta}" -type f
+        fi
+    done | LC_ALL=C sort | xargs -r sha256sum 2>/dev/null | sha256sum | cut -d' ' -f1
+}
+
+anterior() {
+    cat "${ESTADO}/$1" 2>/dev/null || true
+}
+
+arranque_ahora=$(huella /etc/default/grub.d/50-unaios.cfg /etc/grub.d/06_unaios-tema \
+    /etc/grub.d/30_unaios-firmware /etc/grub.d/35_unaios-menu /usr/share/grub/themes/unaios \
+    /usr/share/locale/*@unaios)
+inicio_ahora=$(huella /usr/share/plymouth/themes/unaios /etc/initramfs-tools/hooks/unaios-cifrado)
+
+if [ "${LUGAR}" != construccion ]; then
+    systemctl daemon-reload || true
+
+    # Identidad del sistema: el archivo real está desviado desde «base-files».
+    if [ -f /usr/share/unaios/os-release ] &&
+            dpkg-divert --list /usr/lib/os-release 2>/dev/null | grep -q 'os-release.debian' &&
+            ! cmp -s /usr/share/unaios/os-release /usr/lib/os-release; then
+        install -m 0644 /usr/share/unaios/os-release /usr/lib/os-release
+    fi
+
+    # Repositorio de actualizaciones de UnaiOS: se da de alta si falta.
+    systemd-tmpfiles --create unaios-repositorio.conf 2>/dev/null || true
+fi
+
+if [ "${LUGAR}" = instalado ]; then
+    if [ "${arranque_ahora}" != "$(anterior huella-arranque)" ] &&
+            command -v update-grub >/dev/null 2>&1 && [ -d /boot/grub ]; then
+        echo "unaios-sistema: actualizando el menú de arranque…"
+        if update-grub; then
+            echo "${arranque_ahora}" > "${ESTADO}/huella-arranque"
+        else
+            echo "unaios-sistema: no se ha podido actualizar el menú de arranque; ejecuta «sudo update-grub»." >&2
+        fi
+    else
+        echo "${arranque_ahora}" > "${ESTADO}/huella-arranque"
+    fi
+
+    if [ "${inicio_ahora}" != "$(anterior huella-inicio)" ] && command -v update-initramfs >/dev/null 2>&1; then
+        echo "unaios-sistema: regenerando el disco de arranque inicial (tarda un poco)…"
+        if update-initramfs -u; then
+            echo "${inicio_ahora}" > "${ESTADO}/huella-inicio"
+        else
+            echo "unaios-sistema: no se ha podido regenerar; ejecuta «sudo update-initramfs -u»." >&2
+        fi
+    else
+        echo "${inicio_ahora}" > "${ESTADO}/huella-inicio"
+    fi
+else
+    # En la imagen todo esto queda hecho por sus ganchos.
+    echo "${arranque_ahora}" > "${ESTADO}/huella-arranque"
+    echo "${inicio_ahora}" > "${ESTADO}/huella-inicio"
+fi
+
+# Pasos de una sola vez que acompañan a una actualización
+# (distro/paquetes/LEEME.md en las fuentes explica cómo añadirlos).
+touch "${HECHOS}"
+for paso in "${PASOS}"/*.sh; do
+    [ -f "${paso}" ] || continue
+    nombre=${paso##*/}
+    if grep -qxF "${nombre}" "${HECHOS}"; then
+        continue
+    fi
+    if [ "${LUGAR}" = construccion ]; then
+        echo "${nombre}" >> "${HECHOS}"
+    else
+        echo "unaios-sistema: aplicando ${nombre}…"
+        if sh "${paso}"; then
+            echo "${nombre}" >> "${HECHOS}"
+        else
+            echo "unaios-sistema: ${nombre} ha fallado; se volverá a intentar en la próxima actualización." >&2
+        fi
+    fi
+done
+
+exit 0

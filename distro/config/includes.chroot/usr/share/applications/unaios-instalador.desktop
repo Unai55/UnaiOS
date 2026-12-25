@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar UnaiOS
+Name[en]=Install UnaiOS
+GenericName=Instalador del sistema
+GenericName[en]=System installer
+Comment=Instala UnaiOS en este equipo
+Comment[en]=Install UnaiOS on this computer
+Exec=unaios-instalar
+Icon=unaios-installer
+Terminal=false
+StartupNotify=true
+Categories=System;
+Keywords=instalar;instalador;install;installer;calamares;

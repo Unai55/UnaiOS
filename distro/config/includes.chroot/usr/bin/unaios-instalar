@@ -1,0 +1,124 @@
+#!/bin/sh
+# UnaiOS — abre el instalador gráfico (solo desde el medio de instalación).
+
+# Uso interno: espera a que termine el proceso indicado. Con esto «kde-inhibit»
+# mantiene la pantalla encendida mientras el instalador está abierto (más abajo).
+# Un proceso ya terminado al que su padre aún no ha recogido («zombi», estado Z)
+# conserva su número: por eso se mira el estado y no solo si existe.
+if [ "${1:-}" = "--esperar" ]; then
+    while estado="$(awk '/^State:/ { print $2 }' "/proc/${2:-0}/status" 2>/dev/null)" &&
+          [ -n "${estado}" ] && [ "${estado}" != "Z" ]; do
+        sleep 5
+    done
+    exit 0
+fi
+
+if ! grep -qw 'boot=live' /proc/cmdline; then
+    mensaje="El instalador solo se puede usar arrancando desde el medio de instalación de UnaiOS."
+    if command -v kdialog >/dev/null 2>&1; then
+        kdialog --title "Instalar UnaiOS" --sorry "${mensaje}"
+    else
+        echo "${mensaje}" >&2
+    fi
+    exit 1
+fi
+
+# ── Teclado ──────────────────────────────────────────────────────────────────
+# Cuando en el instalador se elige otra distribución de teclado, el instalador
+# la aplica con «setxkbmap». En una sesión Wayland eso solo queda anotado en el
+# servidor X auxiliar (XWayland): el escritorio no se entera y se seguiría
+# escribiendo con el teclado anterior. Mientras el instalador está abierto se
+# vigila esa anotación y se aplica al escritorio al momento: así la contraseña
+# se escribe ya con el teclado que tendrá el equipo instalado.
+# (No se usa systemd-localed: en Debian es de solo lectura, también para root.)
+
+leer_teclado() {
+    LC_ALL=C setxkbmap -query 2>/dev/null | awk '
+        # El valor es lo que sigue a los primeros dos puntos (las opciones
+        # pueden llevar más, como en «grp:alt_shift_toggle»).
+        function valor(linea) {
+            sub(/^[^:]*:[ \t]*/, "", linea)
+            return linea
+        }
+        /^model:/   { modelo = valor($0) }
+        /^layout:/  { distribucion = valor($0) }
+        /^variant:/ { variante = valor($0) }
+        /^options:/ { opciones = valor($0) }
+        END {
+            if (distribucion != "")
+                printf "%s|%s|%s|%s", modelo, distribucion, variante, opciones
+        }'
+}
+
+aplicar_teclado() {
+    modelo="${1%%|*}"; resto="${1#*|}"
+    distribucion="${resto%%|*}"; resto="${resto#*|}"
+    variante="${resto%%|*}"; opciones="${resto#*|}"
+    [ -n "${distribucion}" ] || return 0
+
+    kwriteconfig6 --file kxkbrc --group Layout --key Use true
+    kwriteconfig6 --file kxkbrc --group Layout --key LayoutList "${distribucion}"
+    kwriteconfig6 --file kxkbrc --group Layout --key VariantList "${variante}"
+    kwriteconfig6 --file kxkbrc --group Layout --key ResetOldOptions true
+    kwriteconfig6 --file kxkbrc --group Layout --key Options "${opciones}"
+    [ -z "${modelo}" ] || kwriteconfig6 --file kxkbrc --group Layout --key Model "${modelo}"
+    # KWin vuelve a leer la configuración del teclado al recibir esta señal.
+    dbus-send --session --type=signal /Layouts org.kde.keyboard.reloadConfig
+}
+
+comprobar_teclado() {
+    actual="$(leer_teclado)"
+    if [ -n "${actual}" ] && [ "${actual}" != "${anterior}" ]; then
+        anterior="${actual}"
+        aplicar_teclado "${actual}" >/dev/null 2>&1
+    fi
+}
+
+vigilar_teclado() {
+    anterior="$(leer_teclado)"
+    # Al cerrarse el instalador (señal TERM) se mira una última vez: si la
+    # instalación se canceló, el instalador repone el teclado que había.
+    trap 'comprobar_teclado; exit 0' TERM
+    while sleep 1; do
+        comprobar_teclado
+        # Si el lanzador desaparece sin avisar, la vigilancia termina sola.
+        kill -0 "$$" 2>/dev/null || exit 0
+    done
+}
+
+vigia=""
+inhibidor=""
+terminar() {
+    [ -z "${vigia}" ] || kill "${vigia}" 2>/dev/null
+    [ -z "${inhibidor}" ] || kill "${inhibidor}" 2>/dev/null
+    vigia=""
+    inhibidor=""
+}
+trap terminar EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# En una sesión X11 no hace falta: ahí «setxkbmap» ya cambia el teclado real.
+if [ "${XDG_SESSION_TYPE:-}" = "wayland" ] && command -v setxkbmap >/dev/null 2>&1; then
+    vigilar_teclado &
+    vigia=$!
+fi
+
+# ── Pantalla y reposo ────────────────────────────────────────────────────────
+# Una instalación dura bastantes minutos sin que nadie toque el equipo.
+# Mientras el instalador está abierto, la pantalla no se apaga ni se bloquea y
+# el equipo no entra en reposo. Se libera al cerrarse este guion (y, si este
+# desapareciera sin avisar, en cuanto lo nota la espera de arriba).
+if command -v kde-inhibit >/dev/null 2>&1; then
+    kde-inhibit --power --screenSaver /usr/bin/unaios-instalar --esperar "$$" >/dev/null 2>&1 &
+    inhibidor=$!
+fi
+
+# ── Instalador ───────────────────────────────────────────────────────────────
+# Se ejecuta como administrador: se le permite usar la pantalla de esta sesión.
+xhost +si:localuser:root >/dev/null 2>&1 || true
+pkexec /usr/lib/unaios/instalador-root "$@"
+estado=$?
+xhost -si:localuser:root >/dev/null 2>&1 || true
+exit "${estado}"
