@@ -100,6 +100,17 @@ Comprobado de principio a fin en máquina virtual:
   detallado y la carga del sistema en la memoria RAM;
 - la instalación desde el modo gráfico seguro: el sistema instalado arranca
   igual, lo deja explicado y vuelve al modo normal siguiendo la guía;
+- el modo gráfico seguro en los dos casos que en la versión 1.0 dejaban la
+  pantalla en negro: un sistema que arranca en menos de ocho segundos (nueve
+  arranques seguidos) y una máquina BIOS con tarjeta «std»;
+- las **actualizaciones**: dar de alta el repositorio publicado en GitHub en
+  un sistema instalado con la imagen 1.0, siguiendo la guía, y pasar así a la
+  1.0.1; recibir después una versión posterior con «Actualizar», con un paso
+  de un solo uso incluido; y que un sistema instalado con la imagen 1.0.1 ya
+  trae el repositorio dado de alta y no tiene nada pendiente;
+- `publicar.cmd` contra un repositorio de git local: primera publicación,
+  publicación sin cambios, rechazo de un cambio sin subir la versión y
+  versión nueva;
 - la instalación con *Borrar disco* en UEFI y en BIOS, sin cifrar y cifrada,
   y el primer arranque del sistema instalado;
 - el disco cifrado con hibernación: una sola petición de contraseña en
@@ -127,6 +138,9 @@ Sin probar todavía, y por tanto sin garantía:
   pruebas automáticas solo usan QEMU/KVM;
 - programas de Windows concretos, más allá de que Wine arranca y abre los
   `.exe`;
+- las **actualizaciones automáticas** de lo propio de UnaiOS: se ha
+  comprobado en simulación que el sistema las acepta e instalaría, no una
+  instalación desatendida real;
 - `grabar-usb.cmd` contra una memoria real de principio a fin: se ha probado
   contra archivos y carpetas, y en una memoria real el borrado, la partición
   y el formato. El volcado directo (`-Imagen`) no se pudo completar en el

@@ -16,7 +16,8 @@ vuelve a necesitar.
 
 Cualquiera de estas formas hace lo mismo:
 
-- **Centro UnaiOS** → *Actualizar ahora*.
+- **Centro UnaiOS** → *Sistema* → *Actualizar ahora* (o la tarjeta *Actualiza
+  el sistema* de la página de inicio).
 - **Discover** (la tienda de aplicaciones) → *Actualizaciones*.
 - En una terminal (Konsole): `unai actualizar`
 - O a la manera de Debian: `sudo apt update && sudo apt full-upgrade`
