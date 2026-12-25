@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualizaciones de UnaiOS</title>
+<style>
+  body { font: 16px/1.6 system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: #1c2333; }
+  pre { background: #f2f4f8; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+  code { font-family: ui-monospace, "JetBrains Mono", monospace; font-size: .92em; }
+  a { color: #3b6ee0; }
+</style>
+<h1>Actualizaciones de UnaiOS</h1>
+<p>Este es el repositorio de paquetes de <a href="https://github.com/Unai55/UnaiOS">UnaiOS</a>. Los sistemas
+instalados desde una imagen reciente ya lo tienen dado de alta y reciben de aquí las mejoras
+propias de UnaiOS junto con las de Debian (desde Discover o con
+<code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>).</p>
+<p>Para darlo de alta en un sistema anterior, abre Konsole y ejecuta:</p>
+<pre><code>sudo curl -fsSLo /usr/share/keyrings/unaios-archive-keyring.gpg https://unai55.github.io/UnaiOS/apt/unaios-archive-keyring.gpg
+printf '%s\n' 'Types: deb' 'URIs: https://unai55.github.io/UnaiOS/apt' 'Suites: alba' 'Components: main' 'Signed-By: /usr/share/keyrings/unaios-archive-keyring.gpg' | sudo tee /etc/apt/sources.list.d/unaios.sources
+sudo apt update
+sudo apt install unaios-sistema</code></pre>
+<p>Huella de la clave de firma: <code>09EC68AA11D646E45A5A0D0231979A8C994C4C10</code></p>
+</html>
