@@ -152,10 +152,24 @@ guarde nada importante, o en un disco vacío.
 
 ## Licencias
 
-El sistema incluye software libre de Debian, KDE y muchos otros proyectos,
-cada uno con su licencia (GPL, LGPL, MIT, MPL…), más el firmware no libre que
-Debian distribuye para que funcionen tarjetas wifi y gráficas. Quien
-redistribuya la imagen debe respetar esas licencias; las fuentes de cada
-paquete están en los repositorios de Debian. Debian, KDE, Plasma, Firefox,
-Windows y macOS son marcas de sus respectivos propietarios; UnaiOS no está
-afiliado a ellos.
+**Lo que UnaiOS añade a Debian**, que es lo que hay en este repositorio
+(ajustes, temas, herramientas, guiones de compilación y documentación), es
+software libre. Copyright © 2026 Unai55. Se puede usar, copiar, cambiar y
+redistribuir bajo los términos de la
+[Licencia Pública General de GNU](LICENSE) publicada por la Free Software
+Foundation, en su versión 3 o, a elección de cada cual, en cualquier versión
+posterior (GPL-3.0-or-later). Quien redistribuya UnaiOS, tal cual o
+modificado, tiene que hacerlo bajo esa misma licencia y ofrecer las fuentes.
+Se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA; los
+detalles están en el texto de la licencia, que es el oficial, en inglés.
+
+Los fondos de pantalla que genera `branding/generate.py` se publican bajo
+CC-BY-SA-4.0, como indican sus metadatos.
+
+**El sistema que se compila** incluye además software libre de Debian, KDE y
+muchos otros proyectos, cada uno con su licencia (GPL, LGPL, MIT, MPL…), más
+el firmware no libre que Debian distribuye para que funcionen tarjetas wifi y
+gráficas. Quien redistribuya la imagen debe respetar esas licencias; las
+fuentes de cada paquete están en los repositorios de Debian. Debian, KDE,
+Plasma, Firefox, Windows y macOS son marcas de sus respectivos propietarios;
+UnaiOS no está afiliado a ellos.
