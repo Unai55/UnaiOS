@@ -4,35 +4,35 @@ Hash: SHA512
 Architectures: amd64 i386
 Codename: alba
 Components: main
-Date: Sat, 26 Dec 2026 16:27:26 +0000
+Date: Sat, 26 Dec 2026 16:37:05 +0000
 Description: Actualizaciones de UnaiOS
 Label: UnaiOS
 Origin: UnaiOS
 Suite: alba
 MD5Sum:
- 6c61625751d9268ca6131a5fce48e96f             1778 main/binary-amd64/Packages
- e23ef4f61ead0e2913558cdb2c93a87d              931 main/binary-amd64/Packages.gz
- 6c61625751d9268ca6131a5fce48e96f             1778 main/binary-i386/Packages
- e23ef4f61ead0e2913558cdb2c93a87d              931 main/binary-i386/Packages.gz
+ a2134faddd189a5cf97e1eb82a1de59f             1778 main/binary-amd64/Packages
+ 26d40b79cec28fa2b08ce20f523377f3              931 main/binary-amd64/Packages.gz
+ a2134faddd189a5cf97e1eb82a1de59f             1778 main/binary-i386/Packages
+ 26d40b79cec28fa2b08ce20f523377f3              931 main/binary-i386/Packages.gz
 SHA1:
- 709d0dcdafb29b3c34a67ba4d2ab7a508186413c             1778 main/binary-amd64/Packages
- 9621e335d616363724960b921502bf33355d4582              931 main/binary-amd64/Packages.gz
- 709d0dcdafb29b3c34a67ba4d2ab7a508186413c             1778 main/binary-i386/Packages
- 9621e335d616363724960b921502bf33355d4582              931 main/binary-i386/Packages.gz
+ a46752200f01c63b4efce2dd98de6024c467ccd7             1778 main/binary-amd64/Packages
+ e18db8c8bc834aa400874ec8fcc1184132388e7c              931 main/binary-amd64/Packages.gz
+ a46752200f01c63b4efce2dd98de6024c467ccd7             1778 main/binary-i386/Packages
+ e18db8c8bc834aa400874ec8fcc1184132388e7c              931 main/binary-i386/Packages.gz
 SHA256:
- 6e83a80b74bec2824cb43568b22c88cd2e3e0b3ab49af6a10102ca6ea4b0d4ca             1778 main/binary-amd64/Packages
- 5beee31156f2885ec03b968efff815610eebb52f393886dbd97e69125de2e6ef              931 main/binary-amd64/Packages.gz
- 6e83a80b74bec2824cb43568b22c88cd2e3e0b3ab49af6a10102ca6ea4b0d4ca             1778 main/binary-i386/Packages
- 5beee31156f2885ec03b968efff815610eebb52f393886dbd97e69125de2e6ef              931 main/binary-i386/Packages.gz
+ 5fb6e1c035fe590e3193e568a7e808a37672dccefe8ee0277d3a5ca5eec65076             1778 main/binary-amd64/Packages
+ 63676960c3691edf8522ccefc19c8b61d6940df255505a6f7761237af378004f              931 main/binary-amd64/Packages.gz
+ 5fb6e1c035fe590e3193e568a7e808a37672dccefe8ee0277d3a5ca5eec65076             1778 main/binary-i386/Packages
+ 63676960c3691edf8522ccefc19c8b61d6940df255505a6f7761237af378004f              931 main/binary-i386/Packages.gz
 SHA512:
- 35d4ae3b3dcf861bfe48efd5d897ba8e5ce25da94dd16399329903e670ac51e7b2e29c923a11ab178e11d7a55aad702cced6589848a584afce5d484f9a90da37             1778 main/binary-amd64/Packages
- 99335527b3b5124db6a3b2bfa523a77eede26ed6c2467633daf04460dfe3a861cd058d3d4970162a98f414cce7af637c1742326297b27fe7380f75c960a3596f              931 main/binary-amd64/Packages.gz
- 35d4ae3b3dcf861bfe48efd5d897ba8e5ce25da94dd16399329903e670ac51e7b2e29c923a11ab178e11d7a55aad702cced6589848a584afce5d484f9a90da37             1778 main/binary-i386/Packages
- 99335527b3b5124db6a3b2bfa523a77eede26ed6c2467633daf04460dfe3a861cd058d3d4970162a98f414cce7af637c1742326297b27fe7380f75c960a3596f              931 main/binary-i386/Packages.gz
+ 83c40efcb8a7cc6fddd7570cb9418f7a0a8db2d360ca145e44347638930b3c2ec429d54260589290bbeea1cf14e82e14fb518968d7b2d1de13fae82d9028e3ae             1778 main/binary-amd64/Packages
+ 374551c029a35ef316a20de758bbbcdbe293bba54a0fad2c6f46563b10ba5ce05f25eebf77d0e4e0154aa4c64b8d94b0d0117ecc7d1be24a85b11c8a549881b2              931 main/binary-amd64/Packages.gz
+ 83c40efcb8a7cc6fddd7570cb9418f7a0a8db2d360ca145e44347638930b3c2ec429d54260589290bbeea1cf14e82e14fb518968d7b2d1de13fae82d9028e3ae             1778 main/binary-i386/Packages
+ 374551c029a35ef316a20de758bbbcdbe293bba54a0fad2c6f46563b10ba5ce05f25eebf77d0e4e0154aa4c64b8d94b0d0117ecc7d1be24a85b11c8a549881b2              931 main/binary-i386/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQQJ7GiqEdZG5FpaDQIxl5qMmUxMEAUCay/q7gAKCRAxl5qMmUxM
-EOUlAPsFdawUXtbRqU5PMyz5wNgJ68FEgvLVx9MeyNiQi5qZIAEA7mDEBFsQVRnq
-y3D5b8D3Zp+/486+aXv2NbWY7ahbgwQ=
-=P172
+iHUEARYKAB0WIQQJ7GiqEdZG5FpaDQIxl5qMmUxMEAUCay/tMQAKCRAxl5qMmUxM
+ENdBAP9gu33fi+5XSce3zQgmIwXXN2QhsHhwC5bewwX5lHCy2gEA3WWWX2Vd+Q8l
+JU5/Tn9scFn5MRPT/5OQVjMMFGeZKQI=
+=0IkY
 -----END PGP SIGNATURE-----

@@ -18,18 +18,18 @@ Description: UnaiOS: fondos de pantalla
 
 Package: unaios-sistema
 Architecture: all
-Version: 1.0.2
+Version: 1.0.3
 Priority: optional
 Section: misc
 Maintainer: UnaiOS <147604148+Unai55@users.noreply.github.com>
 Installed-Size: 2296
 Depends: python3, unaios-fondos
-Filename: pool/main/unaios-sistema/unaios-sistema_1.0.2_all.deb
-Size: 685292
-MD5sum: 64ac1745d1e3678d7a4443ebf14bb5ab
-SHA1: 29384e5de5db00e0278a628527b21c7b7f56833c
-SHA256: 6d7cb30d912b00ce259a3dac65673f9b9d4ce1e9158ad7441ba4adaa30c47d77
-SHA512: 19a2a4df82bae516f388bf3326b25046ae345a8408be23e75dfc293e69e391dac17e9ea4f617b585958b91627f567818483cca003466e34cbdfb7bf1b642457d
+Filename: pool/main/unaios-sistema/unaios-sistema_1.0.3_all.deb
+Size: 685876
+MD5sum: 2c917794abc6abd269200301060075c6
+SHA1: 60cf9203b4cbdcf4a8b89f2b366facacac412271
+SHA256: 04034c75d4ad3dead5f6618399bbad46dc3fab181411e64abfe0f72839469ed0
+SHA512: 3e745e5bb9651e7eb3baf250eced464315f3c1127977a200c3c306a35a115305280e550a7aff9109de7d9e99af083c4923f1c1c164295bb71655e643d48680f3
 Homepage: https://github.com/Unai55/UnaiOS
 Description: UnaiOS: ajustes, temas y herramientas propias del sistema
  Reúne lo que distingue a UnaiOS de la Debian sobre la que se construye:
