@@ -91,7 +91,7 @@ Para pruebas automáticas, `tools/vm.py` maneja máquinas virtuales sin ventana
 desde la terminal del entorno de compilación:
 
 ```bash
-python3 tools/vm.py iniciar demo --iso out/unaios-1.0.1-amd64.iso --firmware uefi
+python3 tools/vm.py iniciar demo --iso out/unaios-1.0.2-amd64.iso --firmware uefi
 python3 tools/vm.py esperar demo                      # hasta que el sistema responde
 python3 tools/vm.py captura demo /tmp/pantalla.png    # captura de pantalla
 python3 tools/vm.py invitado demo -- unai estado      # ejecuta una orden dentro
