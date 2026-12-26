@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+"""UnaiOS — avisa en el escritorio de las versiones nuevas (unaios/novedades.py)."""
+
+import sys
+
+from unaios.novedades import principal
+
+if __name__ == "__main__":
+    sys.exit(principal())

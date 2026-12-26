@@ -85,6 +85,15 @@ else
     echo "${inicio_ahora}" > "${ESTADO}/huella-inicio"
 fi
 
+# De qué versión se viene, para el aviso «UnaiOS se ha actualizado» que da el
+# escritorio (unaios/novedades.py). Solo al actualizar un sistema instalado.
+if [ "${LUGAR}" = instalado ] && [ -n "${2:-}" ]; then
+    ahora=$(dpkg-query -W -f='${Version}' unaios-sistema 2>/dev/null || true)
+    if [ -n "${ahora}" ] && [ "${ahora}" != "$2" ]; then
+        echo "$2 ${ahora}" > "${ESTADO}/actualizado"
+    fi
+fi
+
 # Pasos de una sola vez que acompañan a una actualización
 # (distro/paquetes/LEEME.md en las fuentes explica cómo añadirlos).
 touch "${HECHOS}"

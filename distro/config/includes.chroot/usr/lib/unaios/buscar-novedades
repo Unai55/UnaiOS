@@ -1,0 +1,39 @@
+#!/bin/sh
+# UnaiOS — pregunta al repositorio de UnaiOS si hay una versión nueva.
+#
+# Lo lanza unaios-novedades.timer al poco de arrancar y cada tres horas, para
+# que una versión nueva de UnaiOS se anuncie el mismo día y no al siguiente.
+# Solo renueva el catálogo del repositorio de UnaiOS (un par de kilobytes): el
+# de Debian lo sigue renovando apt una vez al día. No instala nada. De avisar
+# en el escritorio se ocupa, en la sesión de cada usuario,
+# /usr/lib/unaios/novedades.
+set -u
+
+FUENTE=/etc/apt/sources.list.d/unaios.sources
+[ -r "${FUENTE}" ] || exit 0
+
+intento=1
+while :; do
+    # Una consulta que solo conoce el repositorio de UnaiOS, sin estropear lo
+    # de los demás:
+    #  · «List-Cleanup=0»: sin él, apt borraría los catálogos de los
+    #    repositorios que no están en esta consulta (los de Debian);
+    #  · «pkgcache» y «srcpkgcache» vacíos: sin ellos, apt sustituiría su
+    #    caché de paquetes por una que solo tiene los de UnaiOS, y cada
+    #    consulta posterior tardaría varios segundos en rehacerla.
+    if apt-get update -qq --error-on=any \
+            -o Dir::Etc::sourcelist="${FUENTE}" -o Dir::Etc::sourceparts=/dev/null \
+            -o APT::Get::List-Cleanup=0 \
+            -o Dir::Cache::pkgcache= -o Dir::Cache::srcpkgcache= \
+            -o Acquire::Retries=0 \
+            -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 >/dev/null 2>&1; then
+        # Si ha llegado un catálogo nuevo, la caché se rehace ahora (unos
+        # segundos); si no, esto no hace nada.
+        apt-cache gencaches >/dev/null 2>&1 || true
+        exit 0
+    fi
+    # Aún no hay red (el wifi tarda en conectar) o hay otra consulta en marcha.
+    [ "${intento}" -lt 5 ] || exit 0
+    intento=$((intento + 1))
+    sleep 60
+done

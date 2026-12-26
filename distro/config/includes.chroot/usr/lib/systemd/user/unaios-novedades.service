@@ -1,0 +1,14 @@
+# UnaiOS — avisa en el escritorio de las versiones nuevas de UnaiOS.
+#
+# Se ejecuta en la sesión de cada usuario y solo lee; mientras hay un aviso en
+# pantalla se queda esperando a que se pulse su botón. Solo tiene sentido con
+# un escritorio delante.
+[Unit]
+Description=Aviso de versiones nuevas de UnaiOS
+ConditionEnvironment=|WAYLAND_DISPLAY
+ConditionEnvironment=|DISPLAY
+
+[Service]
+Type=exec
+ExecStart=/usr/lib/unaios/novedades
+Nice=10

@@ -1,0 +1,16 @@
+# UnaiOS — pregunta al repositorio de UnaiOS si hay una versión nueva.
+#
+# Solo renueva el catálogo de ese repositorio; no instala nada. El aviso en el
+# escritorio lo da unaios-novedades.service del usuario (/usr/lib/systemd/user).
+[Unit]
+Description=Consulta de versiones nuevas de UnaiOS
+ConditionKernelCommandLine=!boot=live
+ConditionPathExists=/etc/apt/sources.list.d/unaios.sources
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/unaios/buscar-novedades
+TimeoutStartSec=10min
+Nice=10
+IOSchedulingClass=idle

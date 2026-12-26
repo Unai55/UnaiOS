@@ -1,0 +1,11 @@
+# UnaiOS — cuándo se mira si hay algo que avisar: a los tres minutos de
+# iniciar sesión (cuando el sistema ya ha preguntado al repositorio) y cada
+# veinte minutos después. Lo arrastra timers.target del usuario
+# (timers.target.d/10-unaios.conf), así que no hace falta activarlo.
+[Unit]
+Description=Aviso periódico de versiones nuevas de UnaiOS
+
+[Timer]
+OnStartupSec=3min
+OnUnitInactiveSec=20min
+AccuracySec=1min

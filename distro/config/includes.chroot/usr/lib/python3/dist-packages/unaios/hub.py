@@ -1407,6 +1407,7 @@ class Centro(QWidget):
         self._procesos: list[QProcess] = []
         self._ocupado = False
         self._saliendo = False
+        self._tarea_abierta = False
 
         raiz = QHBoxLayout(self)
         raiz.setContentsMargins(0, 0, 0, 0)
@@ -1620,7 +1621,13 @@ class Centro(QWidget):
         self.consultar(sistema.orden_admin(*argumentos), al_terminar)
 
     def _dialogo(self, titulo: str, tarea: str) -> None:
-        DialogoTarea(self, titulo, sistema.orden_admin(tarea)).exec()
+        if self._tarea_abierta:
+            return  # ya hay una en marcha (p. ej., se pulsa el aviso de versión nueva dos veces)
+        self._tarea_abierta = True
+        try:
+            DialogoTarea(self, titulo, sistema.orden_admin(tarea)).exec()
+        finally:
+            self._tarea_abierta = False
         self.paginas[self.pila.currentIndex()].refrescar()
 
     def actualizar(self) -> None:
@@ -1645,18 +1652,23 @@ class Centro(QWidget):
 
 # ── Arranque ─────────────────────────────────────────────────────────────────
 
-def _una_sola_ventana(aplicacion: QApplication, ventana_al_recibir, pagina: int | None = None) -> bool:
+def _una_sola_ventana(aplicacion: QApplication, ventana_al_recibir, pagina: int | None = None,
+                      actualizar: bool = False) -> bool:
     """Devuelve False si ya hay un Centro abierto (y le pide que se muestre).
 
-    «pagina» es la página pedida con --pagina: se le pasa al Centro abierto
-    para que la muestre, igual que si se hubiera abierto de cero."""
+    «pagina» es la página pedida con --pagina y «actualizar», la opción
+    --actualizar: se le pasan al Centro abierto para que haga lo mismo que si
+    se hubiera abierto de cero."""
     if QLocalServer is None:
         return True
     nombre = "unaios-hub-%d" % os.getuid()
     enchufe = QLocalSocket()
     enchufe.connectToServer(nombre)
     if enchufe.waitForConnected(300):
-        enchufe.write(b"mostrar\n" if pagina is None else b"pagina %d\n" % pagina)
+        if actualizar:
+            enchufe.write(b"actualizar\n")
+        else:
+            enchufe.write(b"mostrar\n" if pagina is None else b"pagina %d\n" % pagina)
         enchufe.waitForBytesWritten(300)
         enchufe.disconnectFromServer()
         return False
@@ -1670,6 +1682,9 @@ def _una_sola_ventana(aplicacion: QApplication, ventana_al_recibir, pagina: int 
                 conexion.waitForReadyRead(200)
             orden = bytes(conexion.readAll()).decode("ascii", "replace").split()
             conexion.deleteLater()
+            if orden == ["actualizar"]:
+                ventana_al_recibir(None, True)
+                continue
             pedida = None
             if len(orden) == 2 and orden[0] == "pagina":
                 try:
@@ -1687,7 +1702,7 @@ def _una_sola_ventana(aplicacion: QApplication, ventana_al_recibir, pagina: int 
 def principal(argumentos: list[str] | None = None) -> int:
     argumentos = sys.argv[1:] if argumentos is None else argumentos
     if "--help" in argumentos or "-h" in argumentos:
-        print(_("Uso: unaios-hub [--pagina N] [--bienvenida] [--una-vez]"))
+        print(_("Uso: unaios-hub [--pagina N] [--actualizar] [--bienvenida] [--una-vez]"))
         return 0
 
     marca = sistema.CARPETA_ESTADO / "bienvenida-vista"
@@ -1729,18 +1744,28 @@ def principal(argumentos: list[str] | None = None) -> int:
         except ValueError:
             pagina = None
 
-    def mostrar_existente(indice: int | None = None) -> None:
+    # --actualizar: abre el Centro en la página del sistema y empieza a
+    # actualizar (lo usa el aviso de versión nueva, unaios/novedades.py).
+    actualizar = "--actualizar" in argumentos
+
+    def mostrar_existente(indice: int | None = None, actualizando: bool = False) -> None:
         if ventanas:
-            if indice is not None:
+            if actualizando:
+                ventanas[0].ir_a(PaginaSistema)
+            elif indice is not None:
                 ventanas[0].mostrar(indice)
             ventanas[0].reabrir()
+            if actualizando:
+                QTimer.singleShot(0, ventanas[0].actualizar)
 
-    if not captura and not _una_sola_ventana(aplicacion, mostrar_existente, pagina):
+    if not captura and not _una_sola_ventana(aplicacion, mostrar_existente, pagina, actualizar):
         return 0
 
     centro = Centro()
     ventanas.append(centro)
-    if pagina is not None:
+    if actualizar:
+        centro.ir_a(PaginaSistema)
+    elif pagina is not None:
         centro.mostrar(pagina)
 
     if captura:
@@ -1749,6 +1774,8 @@ def principal(argumentos: list[str] | None = None) -> int:
         return 0
 
     centro.show()
+    if actualizar:
+        QTimer.singleShot(300, centro.actualizar)
     codigo = aplicacion.exec()
     centro.detener_consultas()
     return codigo

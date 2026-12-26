@@ -31,6 +31,48 @@ Para saber qué versión tienes: `unai --version`, o *Preferencias del sistema �
 Acerca de este sistema*. Los cambios de cada versión están en
 [CAMBIOS.md](../CAMBIOS.md).
 
+### El aviso de versión nueva
+
+Desde la versión 1.0.2, cuando sale una versión nueva de UnaiOS el escritorio
+lo anuncia con una notificación que se queda en pantalla hasta que la
+atiendes:
+
+- **Actualizar ahora** abre el Centro UnaiOS y empieza la actualización (pide
+  la contraseña, como siempre).
+- **Más tarde** la cierra; vuelve a avisar al día siguiente.
+
+El sistema pregunta al repositorio de UnaiOS al poco de arrancar y cada tres
+horas. Solo consulta: no instala nada. Si las actualizaciones automáticas la
+instalan antes de que pulses nada, otra notificación te cuenta después que el
+sistema se ha actualizado. De las actualizaciones de Debian sigue avisando
+Discover, en la bandeja del sistema.
+
+Para ver cómo es el aviso sin esperar a una versión nueva:
+
+```bash
+/usr/lib/unaios/novedades --prueba
+```
+
+Para no recibirlo (las actualizaciones siguen llegando igual):
+
+```bash
+systemctl --user mask unaios-novedades.timer
+```
+
+### Si una actualización se quedó a medias
+
+Si el equipo se apaga o se reinicia de golpe mientras se instalaba algo, el
+gestor de paquetes se niega después a continuar, con el mensaje «se
+interrumpió la ejecución de dpkg». Desde la versión 1.0.2, *Actualizar ahora*
+y `unai actualizar` lo arreglan solos antes de seguir. En una versión
+anterior, o si lo ves al usar `apt` a mano, se arregla con:
+
+```bash
+sudo dpkg --configure -a
+```
+
+y repitiendo después lo que estabas haciendo.
+
 ## Dar de alta el repositorio en un sistema instalado con la imagen 1.0
 
 El repositorio de UnaiOS llegó con la versión 1.0.1. Los sistemas instalados

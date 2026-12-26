@@ -78,10 +78,19 @@ for deb in "$PAQUETES"/*.deb; do
 done
 
 # ── Índices ────────────────────────────────────────────────────────────────�
+# Uno por arquitectura. Los paquetes de UnaiOS valen para todas («all»), pero
+# apt pide el índice de cada arquitectura que el sistema tiene activada, y
+# UnaiOS activa también la de 32 bits (para los programas de Windows). Si el
+# repositorio no la declarase, cada consulta acabaría con el aviso de que «no
+# admite la arquitectura i386».
+ARQUITECTURAS="$UNAIOS_ARCH${UNAIOS_ARCH_EXTRA:+ $UNAIOS_ARCH_EXTRA}"
+for arquitectura in $ARQUITECTURAS; do
+    binarios="$APT/dists/$SERIE/main/binary-$arquitectura"
+    mkdir -p "$binarios"
+    ( cd "$APT" && apt-ftparchive --arch "$arquitectura" packages pool > "$binarios/Packages" )
+    gzip -9nc "$binarios/Packages" > "$binarios/Packages.gz"
+done
 BINARIOS="$APT/dists/$SERIE/main/binary-$UNAIOS_ARCH"
-mkdir -p "$BINARIOS"
-( cd "$APT" && apt-ftparchive packages pool > "$BINARIOS/Packages" )
-gzip -9nc "$BINARIOS/Packages" > "$BINARIOS/Packages.gz"
 
 rm -f "$APT/dists/$SERIE/Release" "$APT/dists/$SERIE/Release.gpg" "$APT/dists/$SERIE/InRelease"
 ( cd "$APT" && apt-ftparchive \
@@ -89,7 +98,7 @@ rm -f "$APT/dists/$SERIE/Release" "$APT/dists/$SERIE/Release.gpg" "$APT/dists/$S
     -o "APT::FTPArchive::Release::Label=$UNAIOS_NAME" \
     -o "APT::FTPArchive::Release::Suite=$SERIE" \
     -o "APT::FTPArchive::Release::Codename=$SERIE" \
-    -o "APT::FTPArchive::Release::Architectures=$UNAIOS_ARCH" \
+    -o "APT::FTPArchive::Release::Architectures=$ARQUITECTURAS" \
     -o "APT::FTPArchive::Release::Components=main" \
     -o "APT::FTPArchive::Release::Description=Actualizaciones de $UNAIOS_NAME" \
     release "dists/$SERIE" > "$TRABAJO/Release" )

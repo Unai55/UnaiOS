@@ -3,6 +3,39 @@
 Lo que cambia en cada versión de UnaiOS. Los sistemas instalados reciben las
 versiones nuevas como una actualización más ([cómo](docs/actualizar.md)).
 
+## 1.0.2
+
+**Nuevo**
+
+- **Aviso de versión nueva.** Cuando el repositorio de UnaiOS publica una
+  versión, el escritorio lo anuncia con una notificación que se queda en
+  pantalla, con el botón *Actualizar ahora* (abre el Centro UnaiOS y la
+  instala) y *Más tarde* (vuelve a avisar al día siguiente). El sistema
+  pregunta al repositorio al poco de arrancar y cada tres horas; solo consulta,
+  no instala nada. `/usr/lib/unaios/novedades --prueba` enseña el aviso sin
+  que haya versión nueva.
+- **Aviso de que el sistema se ha actualizado.** Después de pasar a una versión
+  nueva de UnaiOS —también si la instalaron las actualizaciones automáticas—
+  una notificación lo cuenta, con un enlace a esta lista de cambios.
+
+**Corregido**
+
+- **«Actualizar» se quedaba sin hacer nada si una instalación anterior se
+  había cortado** (un apagón o un reinicio forzado mientras se instalaba
+  algo). El gestor de paquetes se negaba a continuar con «se interrumpió la
+  ejecución de dpkg» y había que arreglarlo a mano en una terminal. Ahora
+  *Actualizar ahora*, `unai actualizar`, `unai instalar` y `unai quitar`
+  terminan primero lo que hubiera quedado a medias.
+- **«Actualizar» fallaba si coincidía con las actualizaciones automáticas.**
+  Ahora espera a que terminen (hasta un cuarto de hora) y sigue.
+- **El aviso «no admite la arquitectura i386»** que aparecía en cada
+  `sudo apt update`. El repositorio de UnaiOS publica ahora también el índice
+  de 32 bits que el sistema le pide. No hay que cambiar nada en los sistemas
+  instalados.
+
+Los avisos nuevos empiezan a funcionar en el primer arranque después de
+instalar esta versión.
+
 ## 1.0.1
 
 **Corregido**

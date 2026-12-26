@@ -1,8 +1,8 @@
 # La versión la escribe la compilación a partir de distro/unaios.conf.
-PRETTY_NAME="UnaiOS 1.0.1 (Alba)"
+PRETTY_NAME="UnaiOS 1.0.2 (Alba)"
 NAME="UnaiOS"
-VERSION_ID="1.0.1"
-VERSION="1.0.1 (Alba)"
+VERSION_ID="1.0.2"
+VERSION="1.0.2 (Alba)"
 VERSION_CODENAME=trixie
 DEBIAN_CODENAME=trixie
 ID=unaios

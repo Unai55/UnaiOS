@@ -6,11 +6,13 @@ que antes pide permiso a un administrador. Solo admite las tareas de la lista
 de abajo, con sus argumentos comprobados: nunca ejecuta órdenes arbitrarias.
 """
 
+import fcntl
 import os
 import re
 import shutil
 import subprocess
 import sys
+import time
 
 try:
     from unaios.i18n import _
@@ -25,7 +27,10 @@ ENTORNO = {
     "DEBIAN_FRONTEND": "noninteractive",
     "LANG": IDIOMA if re.fullmatch(r"[A-Za-z0-9_.@-]{1,32}", IDIOMA) else "C.UTF-8",
 }
-APT = ["apt-get", "-y", "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"]
+APT = ["apt-get", "-y", "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold",
+       "-o", "DPkg::Lock::Timeout=120"]
+CERROJO = "/var/lib/dpkg/lock-frontend"
+DIARIO = "/var/lib/dpkg/updates"
 NOMBRE_DE_PAQUETE = re.compile(r"[a-z0-9][a-z0-9+.\-]{1,62}(:[a-z0-9]{2,12})?")
 AUTO = "/etc/apt/apt.conf.d/20auto-upgrades"
 GRUB_USUARIO = "/etc/default/grub.d/60-unaios-usuario.cfg"
@@ -64,12 +69,83 @@ def solo_instalado(tarea):
     return True
 
 
+# ── El sistema de paquetes, en orden ─────────────────────────────────────────
+#
+# Si el equipo se apaga o se reinicia de golpe mientras se instalaba algo, la
+# instalación queda a medias y apt se niega después a hacer nada («se
+# interrumpió la ejecución de dpkg»). Antes de instalar, quitar o actualizar
+# se termina lo que hubiera pendiente, para que nadie tenga que ir a un
+# terminal a arreglarlo.
+
+def esperar_turno(limite=900):
+    """Espera a que termine otro programa que esté instalando paquetes (lo
+    habitual: las actualizaciones automáticas). False si no acaba a tiempo."""
+    try:
+        cerrojo = open(CERROJO, "a", encoding="ascii")
+    except OSError:
+        return True
+    avisado = False
+    fin = time.monotonic() + limite
+    with cerrojo:
+        while True:
+            try:
+                fcntl.lockf(cerrojo, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return True  # al cerrar el archivo se suelta
+            except OSError:
+                pass
+            if not avisado:
+                avisado = True
+                print("\n==> %s" % _("Esperando a que termine otra instalación de paquetes "
+                                    "(suelen ser las actualizaciones automáticas)"), flush=True)
+            if time.monotonic() > fin:
+                print(_("Otro programa sigue instalando paquetes. Vuelve a intentarlo cuando termine."), flush=True)
+                return False
+            time.sleep(3)
+
+
+def a_medias():
+    """¿Hay una instalación de paquetes sin terminar?"""
+    try:
+        if any(nombre.isdigit() for nombre in os.listdir(DIARIO)):
+            return True
+    except OSError:
+        pass
+    try:
+        auditoria = subprocess.run(["dpkg", "--audit"], env=ENTORNO, stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=120, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return bool(auditoria.stdout.strip())
+
+
+def terminar_lo_pendiente():
+    """Configura lo que quedó sin terminar. Devuelve si había algo."""
+    if not a_medias():
+        return False
+    correr("dpkg", "--force-confdef", "--force-confold", "--configure", "-a",
+           titulo=_("Terminando una instalación de paquetes que se quedó a medias"))
+    return True
+
+
+def reparar_paquetes():
+    """Si configurar no ha bastado, apt vuelve a instalar lo que no llegó a
+    desempaquetarse entero. Con «--no-remove»: si para arreglarlo hubiera que
+    quitar algo, no lo hace y lo dice."""
+    if a_medias():
+        correr(*APT, "--fix-broken", "--no-remove", "install", titulo=_("Reparando los paquetes"))
+
+
 # ── Tareas ───────────────────────────────────────────────────────────────────
 
 def actualizar(argumentos):
     if not solo_instalado("actualizar"):
         return 1
+    if not esperar_turno():
+        return 1
+    pendiente = terminar_lo_pendiente()
     estado = correr("apt-get", "update", titulo=_("Buscando actualizaciones"))
+    if pendiente:
+        reparar_paquetes()
     estado = correr(*APT, "dist-upgrade", titulo=_("Instalando las actualizaciones del sistema")) or estado
     if shutil.which("flatpak", path=ENTORNO["PATH"]):
         correr("flatpak", "update", "--system", "-y", "--noninteractive",
@@ -104,13 +180,22 @@ def paquetes_validos(nombres):
 def instalar(argumentos):
     if not paquetes_validos(argumentos):
         return 2
+    if not esperar_turno():
+        return 1
+    pendiente = terminar_lo_pendiente()
     correr("apt-get", "update", "-q", titulo=_("Actualizando el catálogo de software"))
+    if pendiente:
+        reparar_paquetes()
     return correr(*APT, "install", "--", *argumentos, titulo=_("Instalando"))
 
 
 def quitar(argumentos):
     if not paquetes_validos(argumentos):
         return 2
+    if not esperar_turno():
+        return 1
+    if terminar_lo_pendiente():
+        reparar_paquetes()
     return correr(*APT, "remove", "--", *argumentos, titulo=_("Desinstalando"))
 
 

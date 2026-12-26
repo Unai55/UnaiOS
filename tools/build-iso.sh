@@ -109,6 +109,7 @@ montar_arbol() {
            -e "s/^VERSION=.*/VERSION=\"$UNAIOS_VERSION ($UNAIOS_CODENAME)\"/" \
         "$destino/usr/share/unaios/os-release"
     sed -i -e "s/^__version__ = .*/__version__ = \"$UNAIOS_VERSION\"/" \
+           -e "s|^__web__ = .*|__web__ = \"$UNAIOS_WEB\"|" \
         "$destino/usr/lib/python3/dist-packages/unaios/__init__.py"
     sed -i -e "s/^\(    version: *\).*/\1$UNAIOS_VERSION «$UNAIOS_CODENAME»/" \
            -e "s/^\(    shortVersion: *\).*/\1\"$UNAIOS_VERSION\"/" \

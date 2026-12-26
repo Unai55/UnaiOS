@@ -380,7 +380,21 @@ EN = {
     "Las actualizaciones se instalan una vez instalado UnaiOS en el equipo.":
         "Updates are installed once UnaiOS has been installed on the computer.",
     "Actualizar el sistema": "Update the system",
-    "Uso: unaios-hub [--pagina N] [--bienvenida] [--una-vez]": "Usage: unaios-hub [--pagina N] [--bienvenida] [--una-vez]",
+    "Uso: unaios-hub [--pagina N] [--actualizar] [--bienvenida] [--una-vez]":
+        "Usage: unaios-hub [--pagina N] [--actualizar] [--bienvenida] [--una-vez]",
+
+    # ── Avisos de versión nueva ──────────────────────────────────────────────
+    "Esto es una prueba del aviso: no hay ninguna versión nueva (tienes la %s).":
+        "This is a test of the notice: there is no new version (you have %s).",
+    "Ya está disponible la versión %s. Tienes la %s.": "Version %s is now available. You have %s.",
+    "Hay una versión nueva de UnaiOS": "A new version of UnaiOS is available",
+    "Más tarde": "Later",
+    "Ahora tienes la versión %s.": "You now have version %s.",
+    "Algunos cambios terminan de aplicarse al reiniciar el equipo.":
+        "Some changes finish applying when you restart the computer.",
+    "Ver novedades": "See what’s new",
+    "UnaiOS se ha actualizado": "UnaiOS has been updated",
+    "Uso: novedades [--prueba]": "Usage: novedades [--prueba]",
 
     # ── Operaciones comunes ──────────────────────────────────────────────────
     "Barra flotante con el menú y las aplicaciones centrados": "Floating bar with the menu and apps centred",
@@ -420,6 +434,13 @@ EN = {
     # ── Administración ───────────────────────────────────────────────────────
     "«%s» no está disponible en la sesión de prueba: instala UnaiOS primero.":
         "“%s” is not available in the trial session: install UnaiOS first.",
+    "Esperando a que termine otra instalación de paquetes (suelen ser las actualizaciones automáticas)":
+        "Waiting for another package installation to finish (usually the automatic updates)",
+    "Otro programa sigue instalando paquetes. Vuelve a intentarlo cuando termine.":
+        "Another program is still installing packages. Try again when it has finished.",
+    "Terminando una instalación de paquetes que se quedó a medias":
+        "Finishing a package installation that was left half-done",
+    "Reparando los paquetes": "Repairing the packages",
     "Buscando actualizaciones": "Looking for updates",
     "Instalando las actualizaciones del sistema": "Installing system updates",
     "Actualizando las aplicaciones de Flatpak": "Updating Flatpak apps",

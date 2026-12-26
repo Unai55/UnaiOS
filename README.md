@@ -108,6 +108,12 @@ Comprobado de principio a fin en máquina virtual:
   1.0.1; recibir después una versión posterior con «Actualizar», con un paso
   de un solo uso incluido; y que un sistema instalado con la imagen 1.0.1 ya
   trae el repositorio dado de alta y no tiene nada pendiente;
+- de la versión 1.0.2, en la sesión en vivo de la imagen 1.0.1 (no en un
+  sistema instalado, ni con una actualización de principio a fin): que el
+  paquete se instala sobre la 1.0.1; que una instalación interrumpida, simulada,
+  se repara sola; que «Actualizar» espera a otra instalación en marcha; que el
+  repositorio ya no provoca el aviso de i386; y los dos avisos del escritorio,
+  con sus botones, simulando una versión posterior;
 - `publicar.cmd` contra un repositorio de git local: primera publicación,
   publicación sin cambios, rechazo de un cambio sin subir la versión y
   versión nueva;

@@ -1,0 +1,12 @@
+# UnaiOS — cuándo se pregunta por versiones nuevas: al poco de arrancar y
+# cada tres horas. Lo arrastra timers.target (timers.target.d/10-unaios.conf),
+# así que no hace falta activarlo.
+[Unit]
+Description=Consulta periódica de versiones nuevas de UnaiOS
+ConditionKernelCommandLine=!boot=live
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=3h
+RandomizedDelaySec=30s
+AccuracySec=1min
