@@ -19,10 +19,10 @@ strings:
     productName:         UnaiOS
     shortProductName:    UnaiOS
     # La versión la escribe la compilación a partir de distro/unaios.conf.
-    version:             1.0.2 «Alba»
-    shortVersion:        "1.0.2"
-    versionedName:       UnaiOS 1.0.2 «Alba»
-    shortVersionedName:  UnaiOS 1.0.2
+    version:             1.0.3 «Alba»
+    shortVersion:        "1.0.3"
+    versionedName:       UnaiOS 1.0.3 «Alba»
+    shortVersionedName:  UnaiOS 1.0.3
     bootloaderEntryName: UnaiOS
     # UnaiOS no tiene todavía páginas en línea; los botones correspondientes
     # están desactivados en modules/welcome.conf.

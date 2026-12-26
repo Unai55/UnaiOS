@@ -3,6 +3,12 @@
 Lo que cambia en cada versión de UnaiOS. Los sistemas instalados reciben las
 versiones nuevas como una actualización más ([cómo](docs/actualizar.md)).
 
+## 1.0.3
+
+Sin cambios en el sistema: solo sube el número de versión. Se publica para
+comprobar, con una versión de verdad, que el aviso de versión nueva llega a
+los sistemas instalados.
+
 ## 1.0.2
 
 **Nuevo**
