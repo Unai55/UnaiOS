@@ -327,6 +327,7 @@ la [hibernación](#hibernación).
 | No aparece la wifi | Conecta por cable y ejecuta `unai actualizar`; algunos adaptadores necesitan firmware más reciente. |
 | Tras instalar junto a Windows arranca Windows directamente | En el firmware (UEFI), pon «UnaiOS» el primero en el orden de arranque. |
 | Quiero ver los mensajes del arranque | Menú del medio → *Más opciones* → *Arranque detallado*; en el sistema instalado, pulsa `Esc` durante la animación. |
+| Los avisos del escritorio salen en el centro de la pantalla, unos encima de otros | Se ha visto en la sesión *Plasma (X11)* cuando la pantalla se desactiva y se vuelve a activar (al desconectarla y conectarla, por ejemplo): el escritorio se queda sin saber en qué pantalla está. Es un fallo de Plasma 6.3 ([481736](https://bugs.kde.org/show_bug.cgi?id=481736)). Cierra la sesión y vuelve a entrar, o ejecuta `systemctl --user restart plasma-plasmashell.service` en una terminal. |
 | No aparece «Hibernar» en el menú de apagado | Mira [Hibernación](#hibernación): hace falta una partición de intercambio del tamaño de la memoria y el arranque seguro desactivado. |
 | Al encender aparece `Enter passphrase for…` y no acepta la contraseña | Es el cargador de un disco cifrado sin `/boot` aparte: escribe con el teclado como si fuera estadounidense y espera unos 20 segundos. Detalles en [Particionado manual](#particionado-manual). |
 | Tras escribir esa contraseña aparece `grub rescue>` o `grub>` | No era correcta (o alguna tecla no está donde crees): `Ctrl+Alt+Supr` y prueba otra vez. |

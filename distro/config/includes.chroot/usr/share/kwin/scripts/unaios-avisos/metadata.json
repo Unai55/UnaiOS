@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UnaiOS"
+            }
+        ],
+        "Description": "Devuelve a su sitio los avisos que, en una sesión X11, saltan a la esquina o al borde superior de la pantalla",
+        "Description[en]": "Puts back the notifications that jump to the corner or the top edge of the screen in an X11 session",
+        "EnabledByDefault": true,
+        "Icon": "preferences-desktop-notification",
+        "Id": "unaios-avisos",
+        "License": "GPL-3.0-or-later",
+        "Name": "UnaiOS: avisos en su sitio",
+        "Name[en]": "UnaiOS: notifications in place",
+        "Version": "1.0",
+        "Website": "https://github.com/Unai55/UnaiOS"
+    },
+    "X-Plasma-API": "javascript"
+}

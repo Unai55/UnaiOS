@@ -3,6 +3,26 @@
 Lo que cambia en cada versión de UnaiOS. Los sistemas instalados reciben las
 versiones nuevas como una actualización más ([cómo](docs/actualizar.md)).
 
+## 1.0.4
+
+**Corregido**
+
+- **Los avisos aparecían a veces en la esquina superior izquierda de la
+  pantalla, o pegados al borde de arriba**, en lugar de junto a la bandeja del
+  sistema. Pasaba de vez en cuando —más si llegaban varios avisos seguidos— y
+  solo en la sesión *Plasma (X11)*: la que se elige a mano en la pantalla de
+  acceso y la del modo gráfico seguro. Es un fallo de Plasma 6.3 que sus
+  autores no han corregido todavía
+  ([499970](https://bugs.kde.org/show_bug.cgi?id=499970)): el aviso, nada más
+  aparecer, pide sin querer una posición con un cero que no toca. UnaiOS añade
+  un complemento del gestor de ventanas que lo devuelve a su sitio en el mismo
+  instante. Si alguna vez estorba, se desactiva en *Preferencias del sistema →
+  Gestión de ventanas → Guiones de KWin* («UnaiOS: avisos en su sitio»). La
+  sesión Wayland, que es la predeterminada, no tenía el fallo.
+
+La corrección empieza a funcionar al volver a entrar en la sesión (o al
+reiniciar) después de instalar esta versión.
+
 ## 1.0.3
 
 Sin cambios en el sistema: solo sube el número de versión. Se publica para
