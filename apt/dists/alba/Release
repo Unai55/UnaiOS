@@ -1,28 +1,28 @@
 Architectures: amd64 i386
 Codename: alba
 Components: main
-Date: Sat, 26 Dec 2026 16:37:05 +0000
+Date: Sat, 26 Dec 2026 20:05:11 +0000
 Description: Actualizaciones de UnaiOS
 Label: UnaiOS
 Origin: UnaiOS
 Suite: alba
 MD5Sum:
- a2134faddd189a5cf97e1eb82a1de59f             1778 main/binary-amd64/Packages
- 26d40b79cec28fa2b08ce20f523377f3              931 main/binary-amd64/Packages.gz
- a2134faddd189a5cf97e1eb82a1de59f             1778 main/binary-i386/Packages
- 26d40b79cec28fa2b08ce20f523377f3              931 main/binary-i386/Packages.gz
+ babf9f79e2b2039feff5e8ecf7f6b446             1778 main/binary-amd64/Packages
+ 80340b55282a1ade30b379171aa5c914              931 main/binary-amd64/Packages.gz
+ babf9f79e2b2039feff5e8ecf7f6b446             1778 main/binary-i386/Packages
+ 80340b55282a1ade30b379171aa5c914              931 main/binary-i386/Packages.gz
 SHA1:
- a46752200f01c63b4efce2dd98de6024c467ccd7             1778 main/binary-amd64/Packages
- e18db8c8bc834aa400874ec8fcc1184132388e7c              931 main/binary-amd64/Packages.gz
- a46752200f01c63b4efce2dd98de6024c467ccd7             1778 main/binary-i386/Packages
- e18db8c8bc834aa400874ec8fcc1184132388e7c              931 main/binary-i386/Packages.gz
+ 3cbe28d0fb790a1285628674a7e40d838e183bc3             1778 main/binary-amd64/Packages
+ 4bfe56ef4032542314d50e6494d9d8fcfb1bbfea              931 main/binary-amd64/Packages.gz
+ 3cbe28d0fb790a1285628674a7e40d838e183bc3             1778 main/binary-i386/Packages
+ 4bfe56ef4032542314d50e6494d9d8fcfb1bbfea              931 main/binary-i386/Packages.gz
 SHA256:
- 5fb6e1c035fe590e3193e568a7e808a37672dccefe8ee0277d3a5ca5eec65076             1778 main/binary-amd64/Packages
- 63676960c3691edf8522ccefc19c8b61d6940df255505a6f7761237af378004f              931 main/binary-amd64/Packages.gz
- 5fb6e1c035fe590e3193e568a7e808a37672dccefe8ee0277d3a5ca5eec65076             1778 main/binary-i386/Packages
- 63676960c3691edf8522ccefc19c8b61d6940df255505a6f7761237af378004f              931 main/binary-i386/Packages.gz
+ eb324dd1bc011651c724ccb099e48434014d6075d9a66b12df4c71076ab9f09a             1778 main/binary-amd64/Packages
+ 069ba60496ac49cc204bf53a9deeed015c006d2d500ead0999724dcf3324968b              931 main/binary-amd64/Packages.gz
+ eb324dd1bc011651c724ccb099e48434014d6075d9a66b12df4c71076ab9f09a             1778 main/binary-i386/Packages
+ 069ba60496ac49cc204bf53a9deeed015c006d2d500ead0999724dcf3324968b              931 main/binary-i386/Packages.gz
 SHA512:
- 83c40efcb8a7cc6fddd7570cb9418f7a0a8db2d360ca145e44347638930b3c2ec429d54260589290bbeea1cf14e82e14fb518968d7b2d1de13fae82d9028e3ae             1778 main/binary-amd64/Packages
- 374551c029a35ef316a20de758bbbcdbe293bba54a0fad2c6f46563b10ba5ce05f25eebf77d0e4e0154aa4c64b8d94b0d0117ecc7d1be24a85b11c8a549881b2              931 main/binary-amd64/Packages.gz
- 83c40efcb8a7cc6fddd7570cb9418f7a0a8db2d360ca145e44347638930b3c2ec429d54260589290bbeea1cf14e82e14fb518968d7b2d1de13fae82d9028e3ae             1778 main/binary-i386/Packages
- 374551c029a35ef316a20de758bbbcdbe293bba54a0fad2c6f46563b10ba5ce05f25eebf77d0e4e0154aa4c64b8d94b0d0117ecc7d1be24a85b11c8a549881b2              931 main/binary-i386/Packages.gz
+ 02b9065fa6803aeec656a679e7b1f7fff3259815081c69fe3775d409ea388f4058e436db15c679a2530e948642a0cce7b6235f905ed0842198a35b1824ddbb26             1778 main/binary-amd64/Packages
+ 771c470b4ab99cc20277311c57d405507c9580414a4117ca17fbf63548a8ae12e7d42f93bce8257246be69567d9c06877f879388515f5394cc8493e7fdfc8167              931 main/binary-amd64/Packages.gz
+ 02b9065fa6803aeec656a679e7b1f7fff3259815081c69fe3775d409ea388f4058e436db15c679a2530e948642a0cce7b6235f905ed0842198a35b1824ddbb26             1778 main/binary-i386/Packages
+ 771c470b4ab99cc20277311c57d405507c9580414a4117ca17fbf63548a8ae12e7d42f93bce8257246be69567d9c06877f879388515f5394cc8493e7fdfc8167              931 main/binary-i386/Packages.gz
