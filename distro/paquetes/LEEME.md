@@ -33,6 +33,16 @@ contenido distinto con la misma versión).
 La imagen y el repositorio tienen que llevar lo mismo bajo el mismo número: no
 cambies las fuentes sin subir la versión entre compilar una imagen y publicar.
 
+Lo que identifica a un paquete es su contenido (sus datos de control y las
+sumas de sus archivos), no el `.deb` byte a byte, que cambia con las fechas.
+Volver a construir sin tocar nada da el mismo contenido, también en otro
+equipo o en otro disco: el tamaño instalado se calcula a partir de los
+archivos, no midiendo el disco. La única excepción posible son los archivos
+generados (fondos, temas): si una versión nueva de las bibliotecas de Debian
+los dibujara con algún byte distinto, `publicar.cmd` avisaría de que esa
+versión «ya está publicada con otro contenido»; basta con subir la versión
+del paquete que nombra el aviso.
+
 ## Pasos de una sola vez
 
 Un paquete solo cambia archivos. Si una actualización necesita además ejecutar

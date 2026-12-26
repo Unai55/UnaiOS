@@ -76,12 +76,25 @@ find "$SISTEMA" "$FONDOS" -type d -exec chmod 755 {} +
 find "$SISTEMA/etc/sudoers.d" -type f -exec chmod 0440 {} + 2>/dev/null || true
 
 # ── Empaquetado ─────────────────────────────────────────────────────────────
+# Tamaño instalado, en KiB. No se mide con «du»: su resultado depende del
+# sistema de archivos donde se construye, y el mismo árbol tiene que dar
+# siempre el mismo paquete (build-repo.sh se niega a publicar una versión ya
+# publicada si su contenido es otro). Se cuenta lo que ocuparía en un disco
+# ext4: bloques de 4 KiB por archivo y por carpeta.
+tamano_instalado() {
+    find "$1" -printf '%y\t%s\t%l\n' | LC_ALL=C awk -F '\t' '
+        $1 == "d" { kib += 4 }
+        $1 == "f" { kib += int(($2 + 4095) / 4096) * 4 }
+        $1 == "l" && length($3) >= 60 { kib += 4 }
+        END { print kib + 0 }'
+}
+
 empaquetar() {
     local nombre="$1" version="$2" raiz="$TRABAJO/$1" tamano guion
     [ -n "$version" ] || fallo "falta la versión de $nombre en distro/unaios.conf."
     [ -n "$(find "$raiz" -type f -print -quit)" ] || fallo "el paquete $nombre saldría vacío."
 
-    tamano=$(du -sk "$raiz" | cut -f1)
+    tamano=$(tamano_instalado "$raiz")
     mkdir -p "$raiz/DEBIAN"
     sed -e "s|@VERSION@|$version|" -e "s|@MANTENEDOR@|$UNAIOS_MANTENEDOR|" \
         -e "s|@TAMANO@|$tamano|" -e "s|@WEB@|$UNAIOS_WEB|" \
